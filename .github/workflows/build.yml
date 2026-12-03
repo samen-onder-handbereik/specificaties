@@ -1,8 +1,14 @@
 name: Build
-# on:
-#  workflow_call:
+
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'GeldigheidHistorieEnTijdreizen.md'
+      - 'GeldigheidHistorieEnTijdreizen.html'
   workflow_dispatch:
+
 jobs:
   main:
     name: Snapshot
@@ -35,6 +41,9 @@ jobs:
       - name: Static HTML
         run: |
           npx respec --localhost --src index.html --out ~/static/snapshot.html
+      - name: Static HTML achtergrondpagina
+        run: |
+          npx respec --localhost --src GeldigheidHistorieEnTijdreizen.html --out ~/static/GeldigheidHistorieEnTijdreizen.html
       - name: Check config
         id: config
         if: ${{ github.event_name == 'push'}}
@@ -51,7 +60,7 @@ jobs:
          python3 -m http.server 8080 &
          wget https://raw.githubusercontent.com/Logius-standaarden/Automatisering/main/scripts/pdf.js
          rm -f *.pdf
-         node pdf.js      
+         node pdf.js
          find *.pdf
          mv *.pdf ~/static/
       - name: Kopieer gegenereerde bestanden naar repository-map
