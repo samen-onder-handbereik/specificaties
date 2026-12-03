@@ -1,5 +1,3 @@
-# Geldigheid, historie en tijdreizen binnen Samen Onder Handbereik
-
 ## Inleiding
 
 Binnen Samen Onder Handbereik (SOH) wordt informatie uitgewisseld tussen
