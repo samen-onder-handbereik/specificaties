@@ -1,0 +1,1075 @@
+<!DOCTYPE html><html lang="nl"><head>
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<meta content="text/html; charset=utf-8" http-equiv="content-type">
+<meta name="generator" content="ReSpec 37.2.0">
+<style>
+dfn{cursor:pointer}
+.dfn-panel{position:absolute;z-index:35;min-width:300px;max-width:500px;padding:.5em .75em;margin-top:.6em;font-family:"Helvetica Neue",sans-serif;font-size:small;background:#fff;background:var(--indextable-hover-bg,#fff);color:#000;color:var(--text,#000);box-shadow:0 1em 3em -.4em rgba(0,0,0,.3),0 0 1px 1px rgba(0,0,0,.05);box-shadow:0 1em 3em -.4em var(--tocsidebar-shadow,rgba(0,0,0,.3)),0 0 1px 1px var(--tocsidebar-shadow,rgba(0,0,0,.05));border-radius:2px}
+.dfn-panel:not(.docked)>.caret{position:absolute;top:-9px}
+.dfn-panel:not(.docked)>.caret::after,.dfn-panel:not(.docked)>.caret::before{content:"";position:absolute;border:10px solid transparent;border-top:0;border-bottom:10px solid #fff;border-bottom-color:var(--indextable-hover-bg,#fff);top:0}
+.dfn-panel:not(.docked)>.caret::before{border-bottom:9px solid #a2a9b1;border-bottom-color:var(--indextable-hover-bg,#a2a9b1)}
+.dfn-panel *{margin:0}
+.dfn-panel b{display:block;color:#000;color:var(--text,#000);margin-top:.25em}
+.dfn-panel ul a[href]{color:#333;color:var(--text,#333)}
+.dfn-panel>div{display:flex}
+.dfn-panel a.self-link{font-weight:700;margin-right:auto}
+.dfn-panel .marker{padding:.1em;margin-left:.5em;border-radius:.2em;text-align:center;white-space:nowrap;font-size:90%;color:#040b1c}
+.dfn-panel .marker.dfn-exported{background:#d1edfd;box-shadow:0 0 0 .125em #1ca5f940}
+.dfn-panel .marker.idl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
+.dfn-panel .marker.cddl-block{background:#8ccbf2;box-shadow:0 0 0 .125em #0670b161}
+.dfn-panel a:not(:hover){text-decoration:none!important;border-bottom:none!important}
+.dfn-panel a[href]:hover{border-bottom-width:1px}
+.dfn-panel ul{padding:0}
+.dfn-panel li{margin-left:1em}
+.dfn-panel.docked{position:fixed;left:.5em;top:unset;bottom:2em;margin:0 auto;max-width:calc(100vw - .75em * 2 - .5em - .2em * 2);max-height:30vh;overflow:auto}
+</style>
+  
+  
+
+  
+  
+  
+
+  
+
+  
+<script>
+    document.title = respecConfig.title;
+  </script>
+<title>Geldigheid, historie en tijdreizen 0.1.0</title>
+
+  
+<title>Geldigheid, historie en tijdreizen</title>
+
+  
+
+<style id="respec-mainstyle">
+@keyframes pop{
+0%{transform:scale(1,1)}
+25%{transform:scale(1.25,1.25);opacity:.75}
+100%{transform:scale(1,1)}
+}
+a.internalDFN{color:inherit;border-bottom:1px solid #99c;text-decoration:none}
+a.externalDFN{color:inherit;border-bottom:1px dotted #ccc;text-decoration:none}
+a.bibref{text-decoration:none}
+.respec-offending-element:target{animation:pop .25s ease-in-out 0s 1}
+.respec-offending-element,a[href].respec-offending-element{text-decoration:red wavy underline}
+@supports not (text-decoration:red wavy underline){
+.respec-offending-element:not(pre){display:inline-block}
+.respec-offending-element{background:url(data:image/gif;base64,R0lGODdhBAADAPEAANv///8AAP///wAAACwAAAAABAADAEACBZQjmIAFADs=) bottom repeat-x}
+}
+#references :target{background:#eaf3ff;animation:pop .4s ease-in-out 0s 1}
+@media (prefers-color-scheme:dark){
+#references :target{background:color-mix(in srgb, #eaf3ff 15%, transparent)}
+}
+body:has(input[name=color-scheme][value=dark]:checked) #references :target{background:color-mix(in srgb, #eaf3ff 15%, transparent)}
+cite .bibref{font-style:italic}
+a[href].orcid{padding-left:4px;padding-right:4px}
+a[href].orcid>svg{margin-bottom:-2px}
+ol.tof,ul.tof{list-style:none outside none}
+.caption{margin-top:.5em;font-style:italic}
+#issue-summary>ul{column-count:2}
+#issue-summary li{list-style:none}
+details.respec-tests-details{margin-left:1em;display:inline-block;vertical-align:top}
+details.respec-tests-details>*{padding-right:2em}
+details.respec-tests-details[open]{z-index:999999;position:absolute;border:thin solid #cad3e2;border-radius:.3em;background-color:#fff;padding-bottom:.5em}
+details.respec-tests-details[open]>summary{border-bottom:thin solid #cad3e2;padding-left:1em;margin-bottom:1em;line-height:2em}
+details.respec-tests-details>ul{width:100%;margin-top:-.3em}
+details.respec-tests-details>li{padding-left:1em}
+.self-link:hover{opacity:1;text-decoration:none;background-color:transparent}
+aside.example .marker>a.self-link{color:inherit}
+.header-wrapper{display:flex;align-items:baseline}
+:is(h2,h3,h4,h5,h6):not(#toc>h2,#abstract>h2,#sotd>h2,.head>h2):has(+a.self-link){position:relative;left:-.5em}
+:is(h2,h3,h4,h5,h6):not(#toch2)+a.self-link{color:inherit;order:-1;position:relative;left:-.7em;font-size:1rem;opacity:.5}
+:is(h2,h3,h4,h5,h6)+a.self-link::before{content:"§";text-decoration:none;color:var(--heading-text)}
+:is(h2,h3)+a.self-link{top:-.2em}
+:is(h4,h5,h6)+a.self-link::before{color:#000}
+@media (max-width:767px){
+dd{margin-left:0}
+}
+@media print{
+.removeOnSave{display:none}
+}
+body:has(input[name=color-scheme][value=light]:checked),head:not(:has(meta[name=color-scheme][content~=dark]))+body{color-scheme:light}
+body:has(input[name=color-scheme][value=dark]:checked){color-scheme:dark}
+</style>
+<style id="respec-nlgov">
+img.license{float:left;padding-right:5px;background:0 0}
+</style>
+<meta name="color-scheme" content="light">
+<style>
+.hljs,body:has(input[name=color-scheme][value=light]:checked) .hljs,head:not(:has(meta[name=color-scheme][content~=dark]))+body .hljs{--base:#fafafa;--mono-1:#383a42;--mono-2:#686b77;--mono-3:#717277;--hue-1:#0b76c5;--hue-2:#336ae3;--hue-3:#a626a4;--hue-4:#42803c;--hue-5:#ca4706;--hue-5-2:#c91243;--hue-6:#986801;--hue-6-2:#9a6a01}
+@media (prefers-color-scheme:dark){
+.hljs{
+  --base: #282c34;
+  --mono-1: #abb2bf;
+  --mono-2: #818896;
+  --mono-3: #5c6370;
+  --hue-1: #56b6c2;
+  --hue-2: #61aeee;
+  --hue-3: #c678dd;
+  --hue-4: #98c379;
+  --hue-5: #e06c75;
+  --hue-5-2: #be5046;
+  --hue-6: #d19a66;
+  --hue-6-2: #e6c07b;
+}
+}
+body:has(input[name=color-scheme][value=dark]:checked) .hljs{
+  --base: #282c34;
+  --mono-1: #abb2bf;
+  --mono-2: #818896;
+  --mono-3: #5c6370;
+  --hue-1: #56b6c2;
+  --hue-2: #61aeee;
+  --hue-3: #c678dd;
+  --hue-4: #98c379;
+  --hue-5: #e06c75;
+  --hue-5-2: #be5046;
+  --hue-6: #d19a66;
+  --hue-6-2: #e6c07b;
+}
+.hljs{display:block;overflow-x:auto;padding:.5em;color:#383a42;color:var(--mono-1,#383a42);background:#fafafa;background:var(--base,#fafafa)}
+.hljs-comment,.hljs-quote{color:#717277;color:var(--mono-3,#717277);font-style:italic}
+.hljs-doctag,.hljs-formula,.hljs-keyword{color:#a626a4;color:var(--hue-3,#a626a4)}
+.hljs-deletion,.hljs-name,.hljs-section,.hljs-selector-tag,.hljs-subst{color:#ca4706;color:var(--hue-5,#ca4706);font-weight:700}
+.hljs-literal{color:#0b76c5;color:var(--hue-1,#0b76c5)}
+.hljs-addition,.hljs-attribute,.hljs-meta-string,.hljs-regexp,.hljs-string{color:#42803c;color:var(--hue-4,#42803c)}
+.hljs-built_in,.hljs-class .hljs-title{color:#9a6a01;color:var(--hue-6-2,#9a6a01)}
+.hljs-attr,.hljs-number,.hljs-selector-attr,.hljs-selector-class,.hljs-selector-pseudo,.hljs-template-variable,.hljs-type,.hljs-variable{color:#986801;color:var(--hue-6,#986801)}
+.hljs-bullet,.hljs-link,.hljs-meta,.hljs-selector-id,.hljs-symbol,.hljs-title{color:#336ae3;color:var(--hue-2,#336ae3)}
+.hljs-emphasis{font-style:italic}
+.hljs-strong{font-weight:700}
+.hljs-link{text-decoration:underline}
+</style>
+<style>
+
+  .sidelabel {
+    position: fixed;
+    -webkit-transform-origin: top right;
+    right: 100%;
+    top: 0;
+    -webkit-transform: rotate(-90deg);
+    padding: 4px 50px 4px 10px;
+    color: white;
+    white-space: nowrap;
+    z-index: 1;
+    background-color: #DC7633;
+  }
+</style>
+<script type="text/javascript">
+   /* Any custom mermaid.js scripts will go here. */
+  </script>
+<style>
+
+  /* Any custom mermaid.js scripts will go here. */
+  }
+</style>
+<script id="initialUserConfig" type="application/json">{
+  "nl_organisationName": "Samen onder Handbereik",
+  "nl_organisationStylesURL": "https://gitdocumentatie.logius.nl/publicatie/respec/style/",
+  "nl_organisationPublishURL": "https://github.com/samen-onder-handbereik/specificaties/",
+  "logos": [
+    {
+      "src": "https://samen-onder-handbereik.github.io/specificaties/media/handenblauwlogosmall.png",
+      "alt": "Samen-onder-Handbereik",
+      "id": "Samen-onder-Handbereik",
+      "height": 77,
+      "url": "https://samen-onder-handbereik.github.io/afsprakenstelsel/"
+    }
+  ],
+  "postProcess": [
+    null
+  ],
+  "pubDomain": "hl",
+  "useLogo": true,
+  "useLabel": true,
+  "maxTocLevel": 5,
+  "license": "cc-by",
+  "addSectionLinks": true,
+  "localizationStrings": {
+    "nl": {
+      "cv": "Consultatieversie",
+      "vv": "Versie ter vaststelling",
+      "ig": "In Gebruik versie",
+      "io": "In Ontwikkeling versie",
+      "im": "Informatiemodel",
+      "hl": "Handleiding",
+      "st": "Standaard"
+    }
+  },
+  "sotdText": {
+    "nl": {
+      "sotd": "Status van dit document",
+      "cv": "Dit is een consultatieversie. Commentaar over dit document kan gestuurd worden naar ",
+      "vv": "Dit is een definitief concept. Wijzigingen naar aanleiding van consultaties zijn doorgevoerd.",
+      "ig": "Dit document is 'In gebruik'.",
+      "io": "Dit document is nog 'In ontwikkeling'."
+    }
+  },
+  "labelColor": {
+    "ig": "#A569BD",
+    "io": "#DC7633"
+  },
+  "licenses": {
+    "cc0": {
+      "name": "Creative Commons 0 Public Domain Dedication",
+      "short": "CC0",
+      "url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "image": "https://gitdocumentatie.logius.nl/publicatie/respec/media/logos/cc-zero.svg"
+    },
+    "cc-by": {
+      "name": "Creative Commons Attribution 4.0 International Public License",
+      "short": "CC-BY",
+      "url": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "image": "https://gitdocumentatie.logius.nl/publicatie/respec/media/logos/cc-by.svg"
+    },
+    "cc-by-nd": {
+      "name": "Creative Commons Naamsvermelding-GeenAfgeleideWerken 4.0 Internationaal",
+      "short": "CC-BY-ND",
+      "url": "https://creativecommons.org/licenses/by-nd/4.0/legalcode.nl",
+      "image": "https://gitdocumentatie.logius.nl/publicatie/respec/media/logos/cc-by-nd.svg"
+    },
+    "eupl": {
+      "name": "EUROPEAN UNION PUBLIC LICENCE v. 1.2",
+      "short": "EUPL",
+      "url": "https://eupl.eu/",
+      "image": "https://eupl.eu/eu.png"
+    }
+  },
+  "localBiblio": {
+    "MIM": {
+      "href": "https://docs.geostandaarden.nl/mim/mim/",
+      "publisher": "Geonovum",
+      "title": "MIM - Metamodel Informatie Modellering",
+      "date": "Oktober 2023",
+      "rawDate": "2023"
+    },
+    "SemVer": {
+      "href": "https://semver.org/lang/nl/",
+      "title": "Semantisch Versioneren 2.0.0",
+      "date": "December 19, 2023",
+      "rawDate": "2023"
+    }
+  },
+  "shortName": "geldigheid-historie-tijdreizen",
+  "specType": "HL",
+  "specStatus": "IO",
+  "publishDate": "2026-12-03",
+  "publishVersion": "0.1.0",
+  "title": "Geldigheid, historie en tijdreizen",
+  "subtitle": "Samen onder Handbereik Afsprakenstelsel",
+  "editors": [
+    {
+      "name": "Samen onder Handbereik team",
+      "company": "SoH",
+      "companyURL": "https://samen-onder-handbereik.github.io/afsprakenstelsel/"
+    }
+  ],
+  "github": "https://github.com/samen-onder-handbereik/specificaties",
+  "otherLinks": [
+    {
+      "key": "Doe mee:",
+      "data": [
+        {
+          "value": "GitHub samen-onder-handbereik/specificaties",
+          "href": "https://github.com/samen-onder-handbereik/specificaties/"
+        },
+        {
+          "value": "All issues",
+          "href": "https://github.com/samen-onder-handbereik/specificaties/issues/"
+        },
+        {
+          "value": "Dien een melding in",
+          "href": "https://github.com/samen-onder-handbereik/specificaties/issues/new/choose"
+        },
+        {
+          "value": "Revisiehistorie",
+          "href": "https://github.com/samen-onder-handbereik/specificaties/commits/"
+        },
+        {
+          "value": "Pull requests",
+          "href": "https://github.com/samen-onder-handbereik/specificaties/pulls/"
+        }
+      ]
+    }
+  ],
+  "alternateFormats": []
+}</script>
+<link rel="stylesheet" href="https://gitdocumentatie.logius.nl/publicatie/respec/style/base.css"></head>
+
+<body class="h-entry informative"><div class="head">
+    <a class="logo" href="https://samen-onder-handbereik.github.io/afsprakenstelsel/"><img alt="Samen-onder-Handbereik" height="77" id="Samen-onder-Handbereik" src="https://samen-onder-handbereik.github.io/specificaties/media/handenblauwlogosmall.png">
+  </a> <h1 id="title" class="title">Geldigheid, historie en tijdreizen 0.1.0</h1>
+    <h2 id="subtitle" class="subtitle">Samen onder Handbereik Afsprakenstelsel</h2>
+    <h2>
+      Samen onder Handbereik Handleiding<br>
+      In Ontwikkeling versie
+      <time class="dt-published" datetime="2026-12-03">03 december 2026</time>
+    </h2>
+    <dl>
+      <dt>Deze versie:</dt><dd class="status">
+              <a class="u-url status" href="https://github.com/samen-onder-handbereik/specificaties/hl/io-hl-geldigheid-historie-tijdreizen-20261203">https://github.com/samen-onder-handbereik/specificaties/hl/io-hl-geldigheid-historie-tijdreizen-20261203</a>
+            </dd>
+      <dt>Laatst gepubliceerde versie:</dt><dd>
+              <a href="https://github.com/samen-onder-handbereik/specificaties/hl/geldigheid-historie-tijdreizen">https://github.com/samen-onder-handbereik/specificaties/hl/geldigheid-historie-tijdreizen</a>
+            </dd>
+      <dt>Laatste werkversie:</dt><dd><a href="https://samen-onder-handbereik.github.io/specificaties/">https://samen-onder-handbereik.github.io/specificaties/</a></dd>
+      
+      
+      
+      
+      
+      <dt>Redacteur:</dt>
+      <dd class="editor p-author h-card vcard">
+    <span class="p-name fn">Samen onder Handbereik team</span> (<a class="p-org org h-org" href="https://samen-onder-handbereik.github.io/afsprakenstelsel/">SoH</a>)
+  </dd>
+      
+      
+      <dt>Doe mee:</dt><dd>
+    <a href="https://github.com/samen-onder-handbereik/specificaties/">GitHub samen-onder-handbereik/specificaties</a>
+  </dd><dd>
+    <a href="https://github.com/samen-onder-handbereik/specificaties/issues/">All issues</a>
+  </dd><dd>
+    <a href="https://github.com/samen-onder-handbereik/specificaties/issues/new/choose">Dien een melding in</a>
+  </dd><dd>
+    <a href="https://github.com/samen-onder-handbereik/specificaties/commits/">Revisiehistorie</a>
+  </dd><dd>
+    <a href="https://github.com/samen-onder-handbereik/specificaties/pulls/">Pull requests</a>
+  </dd>
+    </dl>
+    
+    
+    <p>
+          Dit document is ook beschikbaar in dit niet-normatieve formaat:
+          
+        </p>
+    <p class="copyright">
+            Dit document valt onder de volgende licentie: 
+            <a rel="license" href="https://creativecommons.org/licenses/by/4.0/legalcode" class="subfoot"><img class="license" src="https://gitdocumentatie.logius.nl/publicatie/respec/media/logos/cc-by.svg" alt="Logo Creative Commons Attribution 4.0 International Public License"><br> Creative Commons Attribution 4.0 International Public License</a>
+          </p>
+    <hr title="Separator for header">
+  </div>
+  <h2>Inleiding</h2>
+<p>Binnen Samen Onder Handbereik (SOH) wordt informatie uitgewisseld tussen
+organisaties die samenwerken binnen het domein Jeugd, Zorg en
+Veiligheid. De informatie wordt onder meer beschikbaar gesteld via API's
+en verwerkt in een Knowledge Graph. CloudEvents informeren deelnemers
+over gebeurtenissen die voor hen relevant kunnen zijn.</p>
+<p>Bij het werken met informatie die in de tijd kan wijzigen, is niet
+alleen van belang wat op dit moment de geldende inhoud is, maar ook:</p>
+<ul>
+<li>welke inhoud op een bepaald moment materieel van toepassing was;</li>
+<li>welke inhoud op een bepaald moment formeel bekend was;</li>
+<li>wanneer een wijziging in het bronsysteem beschikbaar kwam;</li>
+<li>wanneer SOH die wijziging heeft verwerkt.</li>
+</ul>
+<p>Deze pagina beschrijft de uitgangspunten voor het omgaan met geldigheid,
+historie en tijdreizen binnen SOH. De uitwerking richt zich op Uitkomst
+Overleg als concreet voorbeeld. De uitgangspunten zijn waar mogelijk
+generiek toepasbaar op andere samenwerkfuncties. De concrete afspraken
+over gegevensmodellering, API's en verwerking zijn opgenomen in de
+bijbehorende specificaties.</p>
+<section id="begrippen-en-uitgangspunten"><div class="header-wrapper"><h2 id="x1-begrippen-en-uitgangspunten"><bdi class="secno">1. </bdi>Begrippen en uitgangspunten</h2><a class="self-link" href="#begrippen-en-uitgangspunten" aria-label="Permalink for Section 1."></a></div>
+<section id="materiele-historie"><div class="header-wrapper"><h3 id="x1-1-materiele-historie"><bdi class="secno">1.1 </bdi>Materiële Historie</h3><a class="self-link" href="#materiele-historie" aria-label="Permalink for Section 1.1"></a></div>
+<p>De <strong>Materiële Historie</strong> beschrijft vanaf welk moment bepaalde
+informatie in de werkelijkheid of binnen het betreffende domein geldig
+is.</p>
+<p>Bij een Uitkomst Overleg gaat het om het moment vanaf wanneer een
+bepaalde versie van de vastlegging als de geldende versie moet worden
+beschouwd.</p>
+<p>Een nieuwe versie krijgt een eigen beginmoment van geldigheid. Vanaf dat
+moment vervangt deze versie de voorgaande versie.</p>
+</section><section id="formele-historie"><div class="header-wrapper"><h3 id="x1-2-formele-historie"><bdi class="secno">1.2 </bdi>Formele Historie</h3><a class="self-link" href="#formele-historie" aria-label="Permalink for Section 1.2"></a></div>
+<p>De <strong>Formele Historie</strong> beschrijft vanaf welk moment bepaalde informatie
+formeel in een systeem bekend en beschikbaar is.</p>
+<p>Voor SOH is het van belang om daarbij onderscheid te maken tussen twee
+systemen:</p>
+<ol>
+<li><strong>Formele Historie in het bronsysteem:</strong> vanaf welk moment een
+versie beschikbaar is via de Inzage-API van de organisatie die de
+Uitkomst Overleg beschikbaar stelt.</li>
+<li><strong>Formele Historie in de Knowledge Graph van SOH:</strong> vanaf welk
+moment SOH de betreffende versie heeft verwerkt en in de Knowledge
+Graph heeft opgenomen.</li>
+</ol>
+<p>Deze momenten hoeven niet samen te vallen. Een versie kan al via de
+Inzage-API beschikbaar zijn, terwijl SOH de melding daarover nog niet
+heeft verwerkt.</p>
+</section><section id="twee-tijdsdimensies"><div class="header-wrapper"><h3 id="x1-3-twee-tijdsdimensies"><bdi class="secno">1.3 </bdi>Twee tijdsdimensies</h3><a class="self-link" href="#twee-tijdsdimensies" aria-label="Permalink for Section 1.3"></a></div>
+<p>Materiële Historie en Formele Historie zijn twee verschillende
+tijdsdimensies. Ze beantwoorden verschillende vragen:</p>
+<table>
+<thead>
+<tr>
+<th>Tijdsdimensie</th>
+<th>Centrale vraag</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Materiële Historie</td>
+<td>Wanneer was deze informatie geldig?</td>
+</tr>
+<tr>
+<td>Formele Historie</td>
+<td>Wanneer was deze informatie in het betreffende systeem bekend?</td>
+</tr>
+</tbody></table>
+<p>Door beide tijdsdimensies vast te leggen, kan informatie vanuit
+verschillende historische perspectieven worden geraadpleegd.</p>
+</section><section id="versies-en-identiteit"><div class="header-wrapper"><h3 id="x1-4-versies-en-identiteit"><bdi class="secno">1.4 </bdi>Versies en identiteit</h3><a class="self-link" href="#versies-en-identiteit" aria-label="Permalink for Section 1.4"></a></div>
+<p>Er wordt onderscheid gemaakt tussen:</p>
+<ul>
+<li>de <strong>Uitkomst Overleg</strong> als stabiel herkenbaar informatieobject;</li>
+<li>de verschillende <strong>versies</strong> waarin de inhoud van dat
+informatieobject is vastgelegd.</li>
+</ul>
+<p>Iedere versie wordt als een afzonderlijke node in de Knowledge Graph
+opgenomen. Elke node krijgt een eigen, unieke <code>@id</code>. Die <code>@id</code>
+identificeert de specifieke versie, niet de Uitkomst Overleg als geheel.</p>
+<p>Daarnaast krijgt iedere versie een eigenschap
+<code>soh:UitkomstOverleg.identifier</code>. Deze eigenschap identificeert de
+overkoepelende Uitkomst Overleg en heeft daarom voor alle versies van
+dezelfde Uitkomst Overleg dezelfde waarde.</p>
+<p>De identiteit van de Uitkomst Overleg blijft zo gedurende de hele
+levensloop gelijk, terwijl iedere versie afzonderlijk herkenbaar is.
+Iedere versie heeft bovendien een eigen geldigheidsperiode en formele
+beschikbaarheidsperiode.</p>
+<p>De verschillende versienodes zijn dus afzonderlijke
+<code>prov:Entity</code>-objecten, die door de gedeelde
+<code>soh:UitkomstOverleg.identifier</code> bij dezelfde Uitkomst Overleg horen.
+Er is voor deze oplossing geen afzonderlijke bovenliggende node nodig
+die alleen de identiteit van de Uitkomst Overleg representeert.</p>
+<p>Wanneer een nieuwe versie voortbouwt op een eerdere versie, wordt
+bovendien de PROV-relatie <code>prov:wasDerivedFrom</code> gebruikt. De nieuwe
+versie verwijst daarmee naar de versie waaruit zij is afgeleid. Deze
+relatie maakt de afstammingslijn van de versies expliciet. Zij vervangt
+niet de gedeelde identifier en legt op zichzelf ook niet vast vanaf
+wanneer een versie geldig of formeel beschikbaar is.</p>
+</section></section><section id="levensloop-van-een-uitkomst-overleg"><div class="header-wrapper"><h2 id="x2-levensloop-van-een-uitkomst-overleg"><bdi class="secno">2. </bdi>Levensloop van een Uitkomst Overleg</h2><a class="self-link" href="#levensloop-van-een-uitkomst-overleg" aria-label="Permalink for Section 2."></a></div>
+<p>Bij het beschikbaar komen van een nieuwe versie worden drie momenten
+onderscheiden.</p>
+<ul>
+<li><strong>t0 -- Beschikbaar in het bronsysteem:</strong> de nieuwe versie is
+formeel geregistreerd en daadwerkelijk opvraagbaar via de
+Inzage-API.</li>
+<li><strong>t1 -- Aanmaken van het CloudEvent:</strong> het bronsysteem maakt het
+CloudEvent aan en publiceert dit om te melden dat een nieuwe versie
+beschikbaar is.</li>
+<li><strong>t2 -- Verwerking door SOH:</strong> SOH ontvangt en verwerkt het
+CloudEvent en neemt de nieuwe versie op in de Knowledge Graph.</li>
+</ul>
+<p>Deze momenten hebben verschillende betekenissen.</p>
+<section id="t0-beschikbaar-in-het-bronsysteem"><div class="header-wrapper"><h3 id="x2-1-t0-beschikbaar-in-het-bronsysteem"><bdi class="secno">2.1 </bdi>t0 -- Beschikbaar in het bronsysteem</h3><a class="self-link" href="#t0-beschikbaar-in-het-bronsysteem" aria-label="Permalink for Section 2.1"></a></div>
+<p>Op t0 wordt de nieuwe versie formeel beschikbaar in het bronsysteem.
+Vanaf dat moment kan een deelnemer de versie via de Inzage-API opvragen.</p>
+<p>Dit moment vormt het begin van de Formele Historie van deze versie in
+het bronsysteem.</p>
+<p>De versie krijgt daarnaast een beginmoment van Materiële Historie. Dat
+moment hoeft niet gelijk te zijn aan t0: het beschrijft wanneer de
+inhoud materieel geldig is.</p>
+</section><section id="t1-aanmaken-en-publiceren-van-het-cloudevent"><div class="header-wrapper"><h3 id="x2-2-t1-aanmaken-en-publiceren-van-het-cloudevent"><bdi class="secno">2.2 </bdi>t1 -- Aanmaken en publiceren van het CloudEvent</h3><a class="self-link" href="#t1-aanmaken-en-publiceren-van-het-cloudevent" aria-label="Permalink for Section 2.2"></a></div>
+<p>Na het beschikbaar komen van de nieuwe versie maakt het bronsysteem een
+CloudEvent aan. Dit event informeert de buitenwereld over het feit dat
+een nieuwe versie beschikbaar is.</p>
+<p>Het CloudEvent bevat niet de volledige inhoud van de Uitkomst Overleg.
+Het bevat de informatie die nodig is om de gebeurtenis te herkennen en
+de bijbehorende informatie via de Inzage-API op te vragen.</p>
+<p>Het CloudEvents-attribuut <code>time</code> bevat het tijdstip waarop de
+gebeurtenis in het bronsysteem is geregistreerd: t0.</p>
+<p>Dit sluit aan bij de richtlijn uit het NL GOV CloudEvents-profiel dat
+het tijdstip waarop de gebeurtenis is geregistreerd wordt gebruikt,
+omdat dit in veel gevallen het enige eenduidig vast te stellen tijdstip
+is.</p>
+<p>Het tijdstip waarop het CloudEvent daadwerkelijk wordt samengesteld of
+verzonden (t1) heeft een andere betekenis. Dat kan voor technische
+monitoring en diagnose relevant zijn, maar is niet het tijdstip waarop
+de versie formeel beschikbaar kwam.</p>
+</section><section id="t2-verwerking-door-soh"><div class="header-wrapper"><h3 id="x2-3-t2-verwerking-door-soh"><bdi class="secno">2.3 </bdi>t2 -- Verwerking door SOH</h3><a class="self-link" href="#t2-verwerking-door-soh" aria-label="Permalink for Section 2.3"></a></div>
+<p>SOH ontvangt het CloudEvent en verwerkt de daarin opgenomen gegevens.
+Op basis daarvan wordt de Knowledge Graph bijgewerkt. De gegevens over
+de beschikbaar gestelde versie en de bijbehorende provenance worden in
+de Knowledge Graph vastgelegd. De volledige inhoud van het Uitkomst
+Overleg wordt niet in de Knowledge Graph opgenomen; deze blijft
+beschikbaar via de Inzage-API van de organisatie die het Uitkomst
+Overleg heeft vastgelegd.</p>
+<p>Op t2 begint de Formele Historie van de betreffende gegevens in de
+Knowledge Graph van SOH.</p>
+<p>Het is daarom van belang dat SOH ook het eigen verwerkingstijdstip
+registreert. Het CloudEvent-attribuut <code>time</code> kan daarvoor niet worden
+gebruikt: dat bevat immers het registratiemoment in het bronsysteem.</p>
+</section><section id="overzicht-van-de-momenten"><div class="header-wrapper"><h3 id="x2-4-overzicht-van-de-momenten"><bdi class="secno">2.4 </bdi>Overzicht van de momenten</h3><a class="self-link" href="#overzicht-van-de-momenten" aria-label="Permalink for Section 2.4"></a></div>
+<table>
+<thead>
+<tr>
+<th>Moment</th>
+<th>Gebeurtenis</th>
+<th>Betekenis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t0</td>
+<td>Nieuwe versie beschikbaar via de Inzage-API</td>
+<td>Begin Formele Historie in het bronsysteem</td>
+</tr>
+<tr>
+<td>t1</td>
+<td>CloudEvent aangemaakt en gepubliceerd</td>
+<td>Melding van de beschikbaarheid</td>
+</tr>
+<tr>
+<td>t2</td>
+<td>CloudEvent door SOH verwerkt; versie opgenomen in de Knowledge Graph</td>
+<td>Begin Formele Historie in de Knowledge Graph</td>
+</tr>
+</tbody></table>
+<p>De momenten t0, t1 en t2 kunnen dicht bij elkaar liggen, maar dat hoeft
+niet. Met name tussen t1 en t2 kan enige tijd verstrijken.</p>
+</section></section><section id="nieuwe-versie-zonder-terugwerkende-kracht"><div class="header-wrapper"><h2 id="x3-nieuwe-versie-zonder-terugwerkende-kracht"><bdi class="secno">3. </bdi>Nieuwe versie zonder terugwerkende kracht</h2><a class="self-link" href="#nieuwe-versie-zonder-terugwerkende-kracht" aria-label="Permalink for Section 3."></a></div>
+<p>Een organisatie stelt op 10 maart een Uitkomst Overleg beschikbaar. De
+inhoud is vanaf dat moment materieel geldig.</p>
+<p>Op 15 maart wordt een correctie aangebracht. De organisatie stelt een
+nieuwe versie beschikbaar. Deze nieuwe versie vervangt de eerdere versie
+vanaf 15 maart.</p>
+<p>De tijdlijn ziet er als volgt uit:</p>
+<table>
+<thead>
+<tr>
+<th>Datum</th>
+<th>Gebeurtenis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10 maart</td>
+<td>Versie 1 wordt beschikbaar gesteld en is materieel geldig vanaf 10 maart</td>
+</tr>
+<tr>
+<td>15 maart</td>
+<td>Versie 2 wordt beschikbaar gesteld en is materieel geldig vanaf 15 maart</td>
+</tr>
+</tbody></table>
+<p>De Materiële Historie is daarmee:</p>
+<table>
+<thead>
+<tr>
+<th>Periode</th>
+<th>Geldige versie</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Vanaf 10 maart tot 15 maart</td>
+<td>Versie 1</td>
+</tr>
+<tr>
+<td>Vanaf 15 maart</td>
+<td>Versie 2</td>
+</tr>
+</tbody></table>
+<p>De Formele Historie in het bronsysteem begint voor iedere versie op het
+moment waarop die versie via de Inzage-API beschikbaar komt.</p>
+<p>Wanneer de nieuwe versie ook in SOH is verwerkt, kan de Knowledge Graph
+beide versies historisch beschikbaar houden.</p>
+</section><section id="versie-al-beschikbaar-maar-nog-niet-verwerkt-door-soh"><div class="header-wrapper"><h2 id="x4-versie-al-beschikbaar-maar-nog-niet-verwerkt-door-soh"><bdi class="secno">4. </bdi>Versie al beschikbaar, maar nog niet verwerkt door SOH</h2><a class="self-link" href="#versie-al-beschikbaar-maar-nog-niet-verwerkt-door-soh" aria-label="Permalink for Section 4."></a></div>
+<p>Een organisatie stelt op 15 maart om 10:00 uur een nieuwe versie van een
+Uitkomst Overleg beschikbaar via de Inzage-API.</p>
+<p>Het CloudEvent wordt om 10:02 uur aangemaakt en gepubliceerd. SOH
+ontvangt en verwerkt het event pas om 10:05 uur.</p>
+<p>De tijdlijn is dan:</p>
+<table>
+<thead>
+<tr>
+<th>Tijdstip</th>
+<th>Gebeurtenis</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10:00 (t0)</td>
+<td>Nieuwe versie beschikbaar via de Inzage-API</td>
+</tr>
+<tr>
+<td>10:02 (t1)</td>
+<td>CloudEvent aangemaakt en gepubliceerd</td>
+</tr>
+<tr>
+<td>10:05 (t2)</td>
+<td>SOH heeft het event verwerkt en de gegevens over de nieuwe versie in de Knowledge Graph opgenomen</td>
+</tr>
+</tbody></table>
+<p>Dit heeft een belangrijk gevolg.</p>
+<p>Een deelnemer die om 10:03 uur rechtstreeks de Inzage-API van het
+bronsysteem raadpleegt, kan de nieuwe versie al ontvangen.</p>
+<p>Een informatievraag aan de Queryfunctionaliteit van SOH kan op datzelfde
+moment echter nog de oude versie opleveren. De nieuwe versie is immers
+nog niet in de Knowledge Graph opgenomen.</p>
+<p>Vanaf 10:05 uur kan de nieuwe versie ook via de Knowledge Graph worden
+gevonden.</p>
+<p>Dit is een vorm van tijdelijke inconsistentie tussen het bronsysteem en
+de Knowledge Graph. Het is een gevolg van de asynchrone verwerking van
+gebeurtenissen.</p>
+<p>De formele beschikbaarheid in het bronsysteem en de formele
+beschikbaarheid in de Knowledge Graph zijn dus verschillende zaken.
+Deze moeten bij de beschrijving en raadpleging van historische
+informatie afzonderlijk worden beschouwd.</p>
+</section><section id="tijdreizen-en-raadpleging"><div class="header-wrapper"><h2 id="x5-tijdreizen-en-raadpleging"><bdi class="secno">5. </bdi>Tijdreizen en raadpleging</h2><a class="self-link" href="#tijdreizen-en-raadpleging" aria-label="Permalink for Section 5."></a></div>
+<p>Wanneer zowel Materiële Historie als Formele Historie worden vastgelegd,
+kan informatie vanuit verschillende historische perspectieven worden
+geraadpleegd.</p>
+<p>Daarvoor moet bij raadpleging onderscheid kunnen worden gemaakt tussen
+twee peildata:</p>
+<ul>
+<li><strong>Materiële peildatum:</strong> het tijdstip waarvoor wordt gevraagd welke
+versie materieel geldig was.</li>
+<li><strong>Formele peildatum:</strong> het tijdstip waarvoor wordt gevraagd welke
+informatie formeel bekend was.</li>
+</ul>
+<section id="combinatie-van-peildata"><div class="header-wrapper"><h3 id="x5-1-combinatie-van-peildata"><bdi class="secno">5.1 </bdi>Combinatie van peildata</h3><a class="self-link" href="#combinatie-van-peildata" aria-label="Permalink for Section 5.1"></a></div>
+<p>Door beide peildata te combineren, kan niet alleen worden vastgesteld
+welke informatie op een bepaald moment materieel geldig was, maar ook
+welke informatie op dat moment in een bepaald systeem formeel bekend
+was.</p>
+<p>Neem het volgende voorbeeld:</p>
+<ul>
+<li>Op <strong>12 november om 09:00 uur (t0)</strong> wordt een nieuwe versie van een
+Uitkomst Overleg in het bronsysteem geregistreerd. De versie is
+vanaf dat moment beschikbaar via de Inzage-API en materieel geldig.</li>
+<li>Op <strong>12 november om 09:05 uur (t1)</strong> publiceert het bronsysteem het
+CloudEvent.</li>
+<li>SOH verwerkt het CloudEvent pas om <strong>12 november om 10:00 uur
+(t2)</strong>. Vanaf dat moment zijn de gegevens over de nieuwe versie
+opgenomen in de Knowledge Graph.</li>
+</ul>
+<p>Een gebruiker raadpleegt de Queryfunctionaliteit van SOH op
+<strong>12 november om 09:30 uur</strong>. De nieuwe versie is dan al beschikbaar
+via de Inzage-API van het bronsysteem, maar is nog niet opgenomen in de
+Knowledge Graph. De gebruiker kan de nieuwe versie op dat moment dus
+nog niet via de Queryfunctionaliteit van SOH vinden.</p>
+<p>Stel dat de gebruiker later wil reconstrueren wat hij op 12 november om
+09:30 uur via SOH had kunnen vinden. Dan horen daar de volgende
+peildata bij:</p>
+<ul>
+<li><strong>Materiële peildatum:</strong> 12 november, 09:30 uur.</li>
+<li><strong>Formele peildatum:</strong> 12 november, 09:30 uur.</li>
+</ul>
+<p>De query geeft dan de stand van de Knowledge Graph weer zoals die op
+dat moment bestond. De nieuwe versie is daarin nog niet opgenomen.</p>
+<p>De gebruiker kan ook willen weten welke versie op datzelfde materiële
+moment geldig was, uitgaande van de informatie die SOH op <strong>20 november</strong>
+had verwerkt:</p>
+<ul>
+<li><strong>Materiële peildatum:</strong> 12 november, 09:30 uur.</li>
+<li><strong>Formele peildatum:</strong> 20 november.</li>
+</ul>
+<p>In dat geval wordt de nieuwe versie wel gevonden. De materiële peildatum
+is gelijk gebleven; alleen de formele peildatum is verschoven. Er is
+geen sprake van terugwerkende kracht: de versie was immers al op
+12 november om 09:00 uur beschikbaar en materieel geldig. Het verschil
+ontstaat doordat SOH de gegevens over die versie pas later in de
+Knowledge Graph heeft opgenomen.</p>
+<p>Dit voorbeeld laat zien waarom de Formele Historie van het bronsysteem
+en die van de Knowledge Graph afzonderlijk moeten worden beschouwd.</p>
+</section><section id="toepassing-op-de-inzage-api"><div class="header-wrapper"><h3 id="x5-2-toepassing-op-de-inzage-api"><bdi class="secno">5.2 </bdi>Toepassing op de Inzage-API</h3><a class="self-link" href="#toepassing-op-de-inzage-api" aria-label="Permalink for Section 5.2"></a></div>
+<p>De Inzage-API biedt toegang tot de volledige inhoud van een Uitkomst
+Overleg.</p>
+<p>Een mogelijke uitwerking is om de Inzage-API te voorzien van twee
+optionele peildatumparameters:</p>
+<ul>
+<li><code>materielePeildatum</code></li>
+<li><code>formelePeildatum</code></li>
+</ul>
+<p>De eerste parameter bepaalt welke versie wordt geselecteerd op basis van
+de Materiële Historie. De tweede parameter bepaalt welke informatie op
+het opgegeven tijdstip formeel bekend was in het bronsysteem.</p>
+<p>Als geen peildata worden opgegeven, kan de actuele toestand worden
+geretourneerd.</p>
+<p>De precieze API-afspraken, waaronder de omgang met ontbrekende
+parameters en de betekenis van een peildatum in de toekomst, worden
+uitgewerkt in de Inzage-API-specificatie.</p>
+</section><section id="toepassing-op-de-queryfunctionaliteit"><div class="header-wrapper"><h3 id="x5-3-toepassing-op-de-queryfunctionaliteit"><bdi class="secno">5.3 </bdi>Toepassing op de Queryfunctionaliteit</h3><a class="self-link" href="#toepassing-op-de-queryfunctionaliteit" aria-label="Permalink for Section 5.3"></a></div>
+<p>De Queryfunctionaliteit bevraagt de Knowledge Graph van SOH.</p>
+<p>Daarom moet bij tijdreizen via de Queryfunctionaliteit rekening worden
+gehouden met de Formele Historie zoals die in de Knowledge Graph is
+vastgelegd. Een versie die wel in het bronsysteem beschikbaar is, maar
+nog niet door SOH is verwerkt, kan immers nog niet in een queryresultaat
+voorkomen.</p>
+<p>Ook bij de Queryfunctionaliteit kan onderscheid worden gemaakt tussen
+een Materiële peildatum en een Formele peildatum.</p>
+<p>De formele peildatum heeft daar betrekking op de informatie die op dat
+moment in de Knowledge Graph van SOH bekend was.</p>
+<p>Dit betekent dat de betekenis van de formele peildatum afhankelijk is
+van het systeem waarop de raadpleging betrekking heeft:</p>
+<ul>
+<li>bij de Inzage-API: Formele Historie in het bronsysteem;</li>
+<li>bij de Queryfunctionaliteit: Formele Historie in de Knowledge Graph
+van SOH.</li>
+</ul>
+</section></section><section id="gevolgen-voor-het-informatiemodel-en-de-provenance"><div class="header-wrapper"><h2 id="x6-gevolgen-voor-het-informatiemodel-en-de-provenance"><bdi class="secno">6. </bdi>Gevolgen voor het informatiemodel en de provenance</h2><a class="self-link" href="#gevolgen-voor-het-informatiemodel-en-de-provenance" aria-label="Permalink for Section 6."></a></div>
+<p>De uitgangspunten voor historie en versies hebben gevolgen voor het
+informatiemodel van SOH.</p>
+<section id="uitkomst-overleg-en-versies"><div class="header-wrapper"><h3 id="x6-1-uitkomst-overleg-en-versies"><bdi class="secno">6.1 </bdi>Uitkomst Overleg en versies</h3><a class="self-link" href="#uitkomst-overleg-en-versies" aria-label="Permalink for Section 6.1"></a></div>
+<p>Iedere versie van een Uitkomst Overleg wordt als afzonderlijke
+<code>prov:Entity</code>-node in de Knowledge Graph vastgelegd. De node heeft:</p>
+<ul>
+<li>een eigen, unieke <code>@id</code>, die de specifieke versie identificeert;</li>
+<li>de eigenschap <code>soh:UitkomstOverleg.identifier</code>, met de identifier
+van de overkoepelende Uitkomst Overleg; deze waarde is gelijk voor
+alle versies van hetzelfde Uitkomst Overleg;</li>
+<li>een beginmoment van Materiële Historie;</li>
+<li>een beginmoment van Formele Historie in het bronsysteem;</li>
+<li>een beginmoment van Formele Historie in de Knowledge Graph van SOH;</li>
+<li>overige metadata over de versie en de bijbehorende provenance.</li>
+</ul>
+<p>De volledige inhoud van het Uitkomst Overleg wordt niet in de
+Knowledge Graph opgenomen. Deze blijft beschikbaar via de Inzage-API
+van de organisatie die het Uitkomst Overleg heeft vastgelegd.</p>
+<p>Wanneer versie 2 is afgeleid van versie 1, bevat de node van versie 2
+een relatie <code>prov:wasDerivedFrom</code> naar de node van versie 1. De richting
+van de relatie is dus van de nieuwe versie naar de eerdere versie
+waaruit zij is afgeleid.</p>
+<p>Een vereenvoudigd voorbeeld:</p>
+<pre><code class="json hljs" aria-busy="false"><span class="hljs-punctuation">{</span>
+  <span class="hljs-attr">"@graph"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">"@id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"urn:uuid:0195f2a0-7b3c-7abc-8def-0123456789ab"</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"@type"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">"prov:Entity"</span><span class="hljs-punctuation">,</span> <span class="hljs-string">"soh:UitkomstOverleg"</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"soh:UitkomstOverleg.identifier"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"UO-2026-123"</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"soh:UitkomstOverleg.beginGeldigheid"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-03-10T00:00:00Z"</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"soh:UitkomstOverleg.beginFormeleHistorie"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-03-10T09:00:00Z"</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"soh:UitkomstOverleg.beginFormeleHistorieSOH"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-03-10T09:02:00Z"</span>
+    <span class="hljs-punctuation">}</span><span class="hljs-punctuation">,</span>
+    <span class="hljs-punctuation">{</span>
+      <span class="hljs-attr">"@id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"urn:uuid:0195f2a0-7b3c-7abc-8def-0123456789ac"</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"@type"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">[</span><span class="hljs-string">"prov:Entity"</span><span class="hljs-punctuation">,</span> <span class="hljs-string">"soh:UitkomstOverleg"</span><span class="hljs-punctuation">]</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"soh:UitkomstOverleg.identifier"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"UO-2026-123"</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"soh:UitkomstOverleg.beginGeldigheid"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-03-15T00:00:00Z"</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"soh:UitkomstOverleg.beginFormeleHistorie"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-03-15T10:00:00Z"</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"soh:UitkomstOverleg.beginFormeleHistorieSOH"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"2026-03-15T10:05:00Z"</span><span class="hljs-punctuation">,</span>
+      <span class="hljs-attr">"prov:wasDerivedFrom"</span><span class="hljs-punctuation">:</span> <span class="hljs-punctuation">{</span>
+        <span class="hljs-attr">"@id"</span><span class="hljs-punctuation">:</span> <span class="hljs-string">"urn:uuid:0195f2a0-7b3c-7abc-8def-0123456789ab"</span>
+      <span class="hljs-punctuation">}</span>
+    <span class="hljs-punctuation">}</span>
+  <span class="hljs-punctuation">]</span>
+<span class="hljs-punctuation">}</span>
+</code></pre>
+<p>De identifiers en propertynamen in dit voorbeeld zijn illustratief.
+De precieze naamgeving en de wijze waarop de tijdsperioden worden
+vastgelegd, moeten aansluiten op het Knowledge graph-model.</p>
+<p>De relatie <code>prov:wasDerivedFrom</code> legt de herkomstrelatie tussen de
+versies vast. De relatie zelf drukt niet uit dat de nieuwe versie de
+eerdere versie volledig vervangt. Dat is een afzonderlijk uitgangspunt
+voor de versiehantering binnen SOH: vanaf het beginmoment van de
+Materiële Historie van de nieuwe versie vervangt deze de eerdere versie
+volledig. Ook legt <code>prov:wasDerivedFrom</code> niet vast wanneer de nieuwe
+versie formeel beschikbaar kwam.</p>
+<p>Er worden alleen beginmomenten vastgelegd en geen eindmomenten op de
+versienodes opgenomen. Het eindmoment van een periode kan worden
+afgeleid uit het beginmoment van de opvolgende versie. Daarmee hoeft
+een eerder opgenomen node niet te worden aangepast wanneer een nieuwe
+versie wordt toegevoegd. Dit geldt afzonderlijk voor de Materiële
+Historie, de Formele Historie in het bronsysteem en de Formele Historie
+in de Knowledge Graph van SOH.</p>
+</section><section id="provenance-van-beschikbaarstelling"><div class="header-wrapper"><h3 id="x6-2-provenance-van-beschikbaarstelling"><bdi class="secno">6.2 </bdi>Provenance van beschikbaarstelling</h3><a class="self-link" href="#provenance-van-beschikbaarstelling" aria-label="Permalink for Section 6.2"></a></div>
+<p>De provenance-activiteit <code>BeschikbaarStellenUitkomstOverleg</code>
+beschrijft de beschikbaarstelling van een Uitkomst Overleg.</p>
+<p>Bij het werken met versies moet worden bepaald of deze activiteit
+betrekking krijgt op:</p>
+<ul>
+<li>de eerste beschikbaarstelling van het overkoepelende Uitkomst
+Overleg;</li>
+<li>iedere afzonderlijke beschikbaar gestelde versie;</li>
+<li>of beide, met een onderscheid in de modellering.</li>
+</ul>
+<p>Daarbij moet ook duidelijk zijn dat het beschikbaar stellen van de
+inhoud via de Inzage-API iets anders is dan het publiceren van een
+CloudEvent dat die beschikbaarheid meldt.</p>
+</section><section id="provenance-van-verwerking-door-soh"><div class="header-wrapper"><h3 id="x6-3-provenance-van-verwerking-door-soh"><bdi class="secno">6.3 </bdi>Provenance van verwerking door SOH</h3><a class="self-link" href="#provenance-van-verwerking-door-soh" aria-label="Permalink for Section 6.3"></a></div>
+<p>Naast de beschikbaarstellingsactiviteit in het bronsysteem legt SOH
+vast wanneer een CloudEvent is verwerkt en wanneer de betreffende
+informatie in de Knowledge Graph is opgenomen.</p>
+<p>Daarvoor is een afzonderlijke registratie of provenance-activiteit
+nodig.</p>
+<p>De precieze modellering daarvan wordt uitgewerkt. Het uitgangspunt is
+dat het verwerkingstijdstip in SOH niet wordt verward met het
+registratietijdstip in het bronsysteem.</p>
+</section></section><section id="samenvatting-van-de-uitgangspunten"><div class="header-wrapper"><h2 id="x7-samenvatting-van-de-uitgangspunten"><bdi class="secno">7. </bdi>Samenvatting van de uitgangspunten</h2><a class="self-link" href="#samenvatting-van-de-uitgangspunten" aria-label="Permalink for Section 7."></a></div>
+<p>De belangrijkste uitgangspunten voor het omgaan met geldigheid,
+historie en tijdreizen binnen SOH zijn:</p>
+<ol>
+<li>SOH ondersteunt zowel Materiële Historie als Formele Historie.</li>
+<li>Deze twee tijdsdimensies worden als generieke uitgangspunten
+gehanteerd bij de samenwerkfuncties.</li>
+<li>Een Uitkomst Overleg heeft een stabiele identiteit; wijzigingen in
+de inhoud leiden tot afzonderlijke versies.</li>
+<li>Iedere versie wordt als afzonderlijke node met een eigen UUIDv7
+als <code>@id</code> in de Knowledge Graph opgenomen. De eigenschap
+<code>soh:UitkomstOverleg.identifier</code> heeft voor alle versies van
+hetzelfde Uitkomst Overleg dezelfde waarde.</li>
+<li>Een nieuwe versie die voortbouwt op een eerdere versie verwijst
+met <code>prov:wasDerivedFrom</code> naar die eerdere versie.</li>
+<li>Een nieuwe versie vervangt de eerdere versie volledig vanaf het
+beginmoment van de Materiële Historie van de nieuwe versie.</li>
+<li>Iedere versie heeft een eigen beginmoment van Materiële Historie,
+Formele Historie in het bronsysteem en Formele Historie in de
+Knowledge Graph van SOH.</li>
+<li>Het begin van de Formele Historie in het bronsysteem is het moment
+waarop de versie daadwerkelijk via de Inzage-API beschikbaar is.</li>
+<li>Het CloudEvent-attribuut <code>time</code> bevat het registratietijdstip in het
+bronsysteem (t0), niet het tijdstip waarop het CloudEvent wordt
+aangemaakt of verzonden.</li>
+<li>SOH registreert afzonderlijk het moment waarop het CloudEvent is
+verwerkt en de informatie in de Knowledge Graph is opgenomen (t2).</li>
+<li>De Inzage-API kan raadpleging ondersteunen op basis van zowel een
+Materiële als een Formele peildatum.</li>
+<li>De Queryfunctionaliteit houdt rekening met de Formele Historie zoals
+die in de Knowledge Graph van SOH is vastgelegd.</li>
+<li>Het beschikbaar stellen van de inhoud via de Inzage-API en het
+bekendmaken van die beschikbaarheid via een CloudEvent zijn twee
+verschillende gebeurtenissen.</li>
+<li>Alleen beginmomenten worden vastgelegd; eindmomenten worden
+afgeleid uit het beginmoment van een opvolgende versie.</li>
+</ol>
+</section>
+
+
+
+<p role="navigation" id="back-to-top">
+    <a href="#title"><abbr title="Terug naar boven">↑</abbr></a>
+  </p><script id="respec-dfn-panel">(() => {
+// @ts-check
+if (document.respec) {
+  document.respec.ready.then(setupPanel);
+} else {
+  setupPanel();
+}
+
+function setupPanel() {
+  const listener = panelListener();
+  document.body.addEventListener("keydown", listener);
+  document.body.addEventListener("click", listener);
+}
+
+function panelListener() {
+  /** @type {HTMLElement | null} */
+  let panel = null;
+  /**
+   * @param {KeyboardEvent|MouseEvent} event
+   */
+  return event => {
+    const { target, type } = event;
+
+    if (!(target instanceof HTMLElement)) return;
+
+    // For keys, we only care about Enter key to activate the panel
+    // otherwise it's activated via a click.
+    if (
+      type === "keydown" &&
+      /** @type {KeyboardEvent} */ (event).key !== "Enter"
+    )
+      return;
+
+    const action = deriveAction(event);
+
+    switch (action) {
+      case "show": {
+        hidePanel(panel);
+        /** @type {HTMLElement | null} */
+        const dfn = target.closest("dfn, .index-term");
+        if (!dfn?.id) break;
+        panel = document.getElementById(`dfn-panel-for-${dfn.id}`);
+        if (!panel) break;
+        const coords = deriveCoordinates(
+          /** @type {MouseEvent|KeyboardEvent} */ (event)
+        );
+        displayPanel(dfn, panel, coords);
+        break;
+      }
+      case "dock": {
+        if (panel) {
+          panel.style.left = "";
+          panel.style.top = "";
+          panel.classList.add("docked");
+        }
+        break;
+      }
+      case "hide": {
+        hidePanel(panel);
+        panel = null;
+        break;
+      }
+    }
+  };
+}
+
+/**
+ * @param {MouseEvent|KeyboardEvent} event
+ */
+function deriveCoordinates(event) {
+  const target = /** @type HTMLElement */ (event.target);
+
+  // We prevent synthetic AT clicks from putting
+  // the dialog in a weird place. The AT events sometimes
+  // lack coordinates, so they have clientX/Y = 0
+  const rect = target.getBoundingClientRect();
+  if (
+    event instanceof MouseEvent &&
+    event.clientX >= rect.left &&
+    event.clientY >= rect.top
+  ) {
+    // The event probably happened inside the bounding rect...
+    return { x: event.clientX, y: event.clientY };
+  }
+
+  // Offset to the middle of the element
+  const x = rect.x + rect.width / 2;
+  // Placed at the bottom of the element
+  const y = rect.y + rect.height;
+  return { x, y };
+}
+
+/**
+ * @param {Event} event
+ */
+function deriveAction(event) {
+  const target = /** @type {HTMLElement} */ (event.target);
+  const hitALink = !!target.closest("a");
+  if (target.closest("dfn:not([data-cite]), .index-term")) {
+    return hitALink ? "none" : "show";
+  }
+  if (target.closest(".dfn-panel")) {
+    if (hitALink) {
+      return target.classList.contains("self-link") ? "hide" : "dock";
+    }
+
+    const panel = /** @type {HTMLElement} */ (target.closest(".dfn-panel"));
+    return panel.classList.contains("docked") ? "hide" : "none";
+  }
+  if (document.querySelector(".dfn-panel:not([hidden])")) {
+    return "hide";
+  }
+  return "none";
+}
+
+/**
+ * @param {HTMLElement} dfn
+ * @param {HTMLElement} panel
+ * @param {{ x: number, y: number }} clickPosition
+ */
+function displayPanel(dfn, panel, { x, y }) {
+  panel.hidden = false;
+  // distance (px) between edge of panel and the pointing triangle (caret)
+  const MARGIN = 20;
+
+  const dfnRects = dfn.getClientRects();
+  // Find the `top` offset when the `dfn` can be spread across multiple lines
+  let closestTop = 0;
+  let minDiff = Infinity;
+  for (const rect of dfnRects) {
+    const { top, bottom } = rect;
+    const diffFromClickY = Math.abs((top + bottom) / 2 - y);
+    if (diffFromClickY < minDiff) {
+      minDiff = diffFromClickY;
+      closestTop = top;
+    }
+  }
+
+  const top = window.scrollY + closestTop + dfnRects[0].height;
+  const left = x - MARGIN;
+  panel.style.left = `${left}px`;
+  panel.style.top = `${top}px`;
+
+  // Find if the panel is flowing out of the window
+  const panelRect = panel.getBoundingClientRect();
+  const SCREEN_WIDTH = Math.min(window.innerWidth, window.screen.width);
+  if (panelRect.right > SCREEN_WIDTH) {
+    const newLeft = Math.max(MARGIN, x + MARGIN - panelRect.width);
+    const newCaretOffset = left - newLeft;
+    panel.style.left = `${newLeft}px`;
+    /** @type {HTMLElement | null} */
+    const caret = panel.querySelector(".caret");
+    if (caret) caret.style.left = `${newCaretOffset}px`;
+  }
+
+  // As it's a dialog, we trap focus.
+  // TODO: when <dialog> becomes a implemented, we should really
+  // use that.
+  trapFocus(panel, dfn);
+}
+
+/**
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function trapFocus(panel, dfn) {
+  /** @type NodeListOf<HTMLAnchorElement> elements */
+  const anchors = panel.querySelectorAll("a[href]");
+  // No need to trap focus
+  if (!anchors.length) return;
+
+  // Move focus to first anchor element
+  const first = anchors.item(0);
+  first.focus();
+
+  const trapListener = createTrapListener(anchors, panel, dfn);
+  panel.addEventListener("keydown", trapListener);
+
+  // Hiding the panel releases the trap
+  const mo = new MutationObserver(records => {
+    const [record] = records;
+    const target = /** @type HTMLElement */ (record.target);
+    if (target.hidden) {
+      panel.removeEventListener("keydown", trapListener);
+      mo.disconnect();
+    }
+  });
+  mo.observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+}
+
+/**
+ *
+ * @param {NodeListOf<HTMLAnchorElement>} anchors
+ * @param {HTMLElement} panel
+ * @param {HTMLElement} dfn
+ * @returns
+ */
+function createTrapListener(anchors, panel, dfn) {
+  const lastIndex = anchors.length - 1;
+  let currentIndex = 0;
+  /**
+   * @param {KeyboardEvent} event
+   */
+  return event => {
+    switch (event.key) {
+      // Hitting "Tab" traps us in a nice loop around elements.
+      case "Tab": {
+        event.preventDefault();
+        currentIndex += event.shiftKey ? -1 : +1;
+        if (currentIndex < 0) {
+          currentIndex = lastIndex;
+        } else if (currentIndex > lastIndex) {
+          currentIndex = 0;
+        }
+        anchors.item(currentIndex).focus();
+        break;
+      }
+
+      // Hitting "Enter" on an anchor releases the trap.
+      case "Enter":
+        hidePanel(panel);
+        break;
+
+      // Hitting "Escape" returns focus to dfn.
+      case "Escape":
+        hidePanel(panel);
+        dfn.focus();
+        return;
+    }
+  };
+}
+
+/** @param {HTMLElement | null} panel */
+function hidePanel(panel) {
+  if (!panel) return;
+  panel.hidden = true;
+  panel.classList.remove("docked");
+}
+})()</script><div class="sidelabel">Samen onder Handbereik Handleiding - In Ontwikkeling versie</div><script src="https://gitdocumentatie.logius.nl/publicatie/respec/fixup.js"></script></body></html>
