@@ -10,10 +10,9 @@ raadplegen van Uitkomsten Overleg tussen ketenpartners.
 
 Onder een *Uitkomst Overleg* wordt verstaan: de vastlegging van wat in een
 Casusoverleg is besproken en besloten, inclusief een overzicht van de concrete
-besluiten en taken. De Uitkomst Overleg hoeft geen eigen identifier te hebben.
-Waar een identifier wordt uitgewisseld, gaat het om de identifier van het
-Casusoverleg zelf, zoals die bekend is in het zaaksysteem van de organisatie
-die de vastlegging beschikbaar stelt.
+besluiten en taken. Een Uitkomst Overleg heeft een eigen identifier en
+versienummer. De identifier van het Casusoverleg waarop de vastlegging
+betrekking heeft, is een afzonderlijke identifier.
 
 CloudEvents bevatten niet de volledige inhoud van een Uitkomst Overleg.
 Zij bevatten informatie die nodig is voor notificatie, provenance, auditing
@@ -28,13 +27,38 @@ casus, omdat die samenwerkfunctie daarvoor de meest logische plek is.
 
 ### Inzage-API
 
-De Inzage-API biedt toegang tot de volledige inhoud van een Uitkomst Overleg. De Inzage-API wordt gebruikt wanneer een deelnemer de inhoudelijke Uitkomst Overleg daadwerkelijk wil raadplegen.
+De Inzage-API biedt toegang tot de volledige inhoud van een Uitkomst Overleg,
+inclusief de bijbehorende Besluiten en Taken. De Inzage-API wordt gebruikt
+wanneer een deelnemer de inhoudelijke Uitkomst Overleg daadwerkelijk wil
+raadplegen.
 
 De Inzage-API maakt onderdeel uit van de specificatie van de samenwerkfunctie. Een implementatie van de Inzage-API moet voldoen aan de door Samen Onder Handbereik gedefinieerde [OpenAPI-specificatie UitkomstOverleg.yaml](yaml/UitkomstOverleg.yaml) ([interactief bekijken](api.html?spec=UitkomstOverleg) · [openen in Swagger Editor](https://editor.swagger.io/?url=https://samen-onder-handbereik.github.io/specificaties/yaml/UitkomstOverleg.yaml)).
 
 <details class="soh-api" data-spec="UitkomstOverleg"><summary>API Uitkomst Overleg interactief bekijken</summary></details>
 
-Een `inzageUrl` die in een queryresultaat kan worden opgenomen, verwijst naar een resource die via deze Inzage-API kan worden geraadpleegd.
+De API biedt leesoperaties voor de volgende resources:
+
+- **UitkomstOverleg**: een gepagineerde lijst van Uitkomsten Overleg opvragen
+  (`GET /v1/uitkomstoverleg`) of één Uitkomst Overleg op basis van zijn
+  identifier raadplegen (`GET /v1/uitkomstoverleg/{id}`). Daarnaast kan een
+  lijst worden opgevraagd aan de hand van peildatums voor geldigheid en
+  beschikbaarheid (`GET /v1/uitkomstoverleg-datum`). Met deze peildatums kan
+  worden aangegeven welke versie op een bepaald moment materieel geldig was
+  en op dat moment beschikbaar was.
+- **Besluit**, **Taak** en **Zaak**: van deze resources kunnen eveneens
+  gepagineerde lijsten en afzonderlijke objecten worden opgevraagd. De
+  afzonderlijke resources zijn ook via de UitkomstOverleg-resource
+  gestructureerd beschikbaar: een UitkomstOverleg bevat de bijbehorende
+  Besluiten en Taken.
+
+De lijsten worden gepagineerd aangeboden. De exacte parameters, response-
+structuren en gegevens die per resource worden teruggegeven, zijn vastgelegd
+in de OpenAPI-specificatie.
+
+Een `inzageUrl` die in een queryresultaat kan worden opgenomen, verwijst naar
+de resource van de betreffende Uitkomst Overleg. De URL bevat de identifier
+van de Uitkomst Overleg, niet die van het Casusoverleg. De afnemer kan deze URL
+gebruiken om de volledige inhoud van de Uitkomst Overleg op te vragen.
 
 De generieke wijze waarop asynchrone interacties, CloudEvents, status en
 resultaten technisch worden uitgewisseld, is beschreven in het generieke
@@ -239,9 +263,9 @@ vastgelegd:
   zaaksysteem;
 - `soh:Zaak.identifier`: de aangeleverde identificatie van de Zaak.
 
-De Uitkomst Overleg heeft geen afzonderlijke externe identifier nodig. De
-`@id` van de bijbehorende Entity dient uitsluitend om de node in de Knowledge
-Graph technisch te identificeren.
+De identifier van de Uitkomst Overleg is een domeinidentifier van de
+resource in de Inzage-API. De `@id` van de bijbehorende Entity dient daarnaast
+om de node in de Knowledge Graph technisch te identificeren.
 
 #### Volledig voorbeeld
 
@@ -671,10 +695,10 @@ aanlevert, levert Uitwisselen Uitkomst Overleg de benodigde
 Zaak-identificatie aan. De overgang moet zo worden ingericht dat dubbele
 of tegenstrijdige relaties worden voorkomen.
 
-De Uitkomst Overleg hoeft geen eigen externe identifier te hebben. De
-relatie met het Casusoverleg maakt duidelijk op welk overleg de
-vastlegging betrekking heeft; de technische `@id` identificeert de
-UitkomstOverleg-node in de Knowledge graph.
+De Uitkomst Overleg heeft een eigen identifier en versienummer. De relatie
+met het Casusoverleg maakt duidelijk op welk overleg de vastlegging betrekking
+heeft. De technische `@id` identificeert daarnaast de UitkomstOverleg-node in
+de Knowledge graph.
 
 ### Concepten
 
@@ -707,7 +731,10 @@ Type:
 - `soh:UitkomstOverleg`;
 - `prov:Entity`.
 
-De vastlegging van wat in een Casusoverleg is besproken en besloten, inclusief de concrete besluiten en taken. Deze vastlegging wordt via de Inzage-API beschikbaar gesteld en hoeft geen eigen externe identifier te hebben. De technische `@id` identificeert de node in de Knowledge graph.
+De vastlegging van wat in een Casusoverleg is besproken en besloten,
+inclusief de concrete besluiten en taken. Deze vastlegging wordt via de
+Inzage-API beschikbaar gesteld. De technische `@id` identificeert de node in
+de Knowledge graph.
 
 Eigenschappen:
 
@@ -722,7 +749,7 @@ Type:
 
 `soh:Betrokkene`
 
-Een persoon of organisatie waarop een UitkomstOverleg betrekking heeft.
+Een persoon of organisatie waarop een Taak betrekking heeft.
 
 Een `Betrokkene` krijgt niet op grond van zijn rol als betrokkene
 automatisch een PROV-typering. Wanneer een betrokkene zelf als actor
@@ -814,26 +841,17 @@ de casus.
 
 #### `soh:heeftBetrokkene`
 
-Domeinrelatie waarmee een UitkomstOverleg aan een Betrokkene wordt
-gerelateerd.
+Aanvullende relatie in de Knowledge graph waarmee een `UitkomstOverleg`
+rechtstreeks aan een `Betrokkene` wordt gekoppeld. Deze relatie is bedoeld
+om informatievragen op Betrokkene efficiënt te kunnen beantwoorden.
 
-De relatie legt vast op welke Betrokkene de betreffende Uitkomst Overleg
-betrekking heeft. Dit is niet noodzakelijk de hoofdbetrokkene van de Zaak
-en ook niet een opsomming van alle Betrokkenen die bij de Zaak horen. Een
-Taak die tijdens een Casusoverleg wordt gedefinieerd, kan immers betrekking
-hebben op één specifieke Betrokkene. Een ander Casusoverleg over dezelfde
-Zaak kan betrekking hebben op een andere Betrokkene.
-
-De relatie wordt daarom vanuit `UitkomstOverleg` gelegd en niet vanuit
-`Zaak`. In dit model wordt de Taak zelf niet als afzonderlijk object
-weergegeven; `soh:heeftBetrokkene` legt de voor de Uitkomst Overleg
-relevante relatie met de Betrokkene vast.
-
-Deze relatie is nodig om informatievragen op Betrokkene te kunnen
-beantwoorden. Binnen deze samenwerkfunctie kan de queryfunctionaliteit worden gebruikt
-om Uitkomsten Overleg te zoeken waarbij een bepaalde Betrokkene betrokken is.
-De relatie tussen `UitkomstOverleg` en `Betrokkene` moet daarom in de
-Knowledge graph beschikbaar zijn.
+In het domeininformatiemodel bestaat geen rechtstreekse relatie tussen
+`UitkomstOverleg` en `Betrokkene`. De domeinrelatie loopt via `Taak`:
+een `Taak` heeft betrekking op een `Betrokkene` en wordt via
+`UitkomstOverleg.levertTaak` aan de Uitkomst Overleg gerelateerd. De
+aanvullende relatie `soh:heeftBetrokkene` in de Knowledge graph maakt het
+mogelijk om Uitkomsten Overleg te vinden waarbij een bepaalde Betrokkene
+betrokken is.
 
 #### `prov:wasAssociatedWith`
 
@@ -1073,7 +1091,7 @@ Voorbeeld van een queryresultaat met twee gevonden Uitkomsten Overleg, die door 
         "@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e54",
         "@type": ["prov:Entity", "soh:UitkomstOverleg"],
         "soh:UitkomstOverleg.beschikbaarGesteldOp": "2026-10-15T10:30:00Z",
-        "soh:UitkomstOverleg.inzageUrl": "https://inzage.voorbeeld.nl/uitkomst-overleg/CO-2026-12345",
+        "soh:UitkomstOverleg.inzageUrl": "https://inzage.voorbeeld.nl/v1/uitkomstoverleg/UO-2026-12345",
         "soh:hoortBijCasusoverleg": {"@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e56"},
         "soh:heeftBetrokkene": {"@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e55"}
       },
@@ -1099,7 +1117,7 @@ Voorbeeld van een queryresultaat met twee gevonden Uitkomsten Overleg, die door 
         "@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e60",
         "@type": ["prov:Entity", "soh:UitkomstOverleg"],
         "soh:UitkomstOverleg.beschikbaarGesteldOp": "2026-10-14T14:15:00Z",
-        "soh:UitkomstOverleg.inzageUrl": "https://inzage.voorbeeld.nl/uitkomst-overleg/CO-2026-67890",
+        "soh:UitkomstOverleg.inzageUrl": "https://inzage.voorbeeld.nl/v1/uitkomstoverleg/UO-2026-67890",
         "soh:hoortBijCasusoverleg": {"@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e62"},
         "soh:heeftBetrokkene": {"@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e61"}
       },
@@ -1197,12 +1215,12 @@ De opbouw bestaat uit:
 
 -   het basisadres van de Inzage-API;
 -   het pad naar het resource-type;
--   de identifier van het Casusoverleg waarop de vastlegging betrekking heeft.
+-   de identifier van de Uitkomst Overleg.
 
 Voorbeeld:
 
 ``` text
-https://organisatie.example/inzage/uitkomst-overleg/{identifier}
+https://organisatie.example/inzage/v1/uitkomstoverleg/{id}
 ```
 
 De identifier wordt gebruikt voor:

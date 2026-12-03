@@ -12,16 +12,16 @@ tags:
     Een na overweging of beraadslaging vastgestelde beslissing van een overheidsorgaan voor een individueel of concreet geval.
 
     Zie deze [link](https://samen-onder-handbereik.github.io/afsprakenstelsel/others/begrippenkader/#:~:text=te%20nemen%20Beslissing-,Besluit,-voorkeursterm) voor meer informatie.
-- name: Casusoverleg
-  description: |-
-    Een periodiek beraad waarbij meerdere bij de zaak betrokken organisaties in een samenwerking samenwerken.
-
-    Zie deze [link](https://samen-onder-handbereik.github.io/afsprakenstelsel/others/begrippenkader/#casusoverleg:~:text=digitaal%20is%20opgeslagen.-,Casusoverleg,-voorkeursterm) voor meer informatie.
 - name: Taak
   description: |-
     Een samenhangende set activiteiten.
 
     Zie deze [link](https://samen-onder-handbereik.github.io/afsprakenstelsel/others/begrippenkader/#taak:~:text=Gemma%20bedrijfsobject-,Taak,-voorkeursterm) voor meer informatie.
+- name: UitkomstOverleg
+  description: |-
+    Een bundeling van de resultaten van een uitgevoerd casusoverleg. De UitkomstOverleg bevat een tekstuele beschrijving van de resultaten, en een beschrijving van de genomen besluiten en de toegewezen taken.
+
+    Zie deze (nog dode) link voor meer informatie.
 - name: Zaak
   description: |-
     Een samenhangende hoeveelheid werk met een welgedefinieerde aanleiding en een welgedefinieerd eindresultaat, waarvan kwaliteit en doorlooptijd bewaakt moeten worden.
@@ -133,111 +133,6 @@ paths:
           $ref: '#/components/responses/500'
         "503":
           $ref: '#/components/responses/503'
-  /v1/casusoverleg:
-    get:
-      tags:
-      - Casusoverleg
-      summary: Retourneert de lijst van alle Casusoverleg objecten
-      description: Retourneert een gepagineerde lijst van alle Casusoverleg objecten
-      operationId: haalAlleCasusoverlegOp
-      parameters:
-      - $ref: '#/components/parameters/page'
-      - $ref: '#/components/parameters/pageSize'
-      - $ref: '#/components/parameters/sortField'
-      responses:
-        "200":
-          description: OK
-          headers:
-            RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
-            Warning:
-              $ref: '#/components/headers/Warning'
-            RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
-            X-Pagination-Limit:
-              $ref: '#/components/headers/X-Pagination-Limit'
-            X-Pagination-Page:
-              $ref: '#/components/headers/X-Pagination-Page'
-            RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
-            API-Version:
-              $ref: '#/components/headers/API-Version'
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/GepagineerdCasusoverlegLijst"
-        "400":
-          $ref: '#/components/responses/400'
-        "401":
-          $ref: '#/components/responses/401'
-        "403":
-          $ref: '#/components/responses/403'
-        "405":
-          $ref: '#/components/responses/405'
-        "415":
-          $ref: '#/components/responses/415'
-        "429":
-          $ref: '#/components/responses/429'
-        "500":
-          $ref: '#/components/responses/500'
-        "503":
-          $ref: '#/components/responses/503'
-  /v1/casusoverleg/{id}:
-    get:
-      tags:
-      - Casusoverleg
-      summary: Retourneert een Casusoverleg object op basis van zijn unieke identificatie
-      description: Retourneert een individueel Casusoverleg object op basis van zijn
-        unieke identificatie
-      operationId: haalCasusoverlegOp
-      parameters:
-      - name: id
-        in: path
-        description: Casusoverleg ID
-        required: true
-        schema:
-          type: string
-        example: 123
-      responses:
-        "200":
-          description: OK
-          headers:
-            RateLimit-Remaining:
-              $ref: '#/components/headers/RateLimit-Remaining'
-            Warning:
-              $ref: '#/components/headers/Warning'
-            RateLimit-Reset:
-              $ref: '#/components/headers/RateLimit-Reset'
-            X-Pagination-Limit:
-              $ref: '#/components/headers/X-Pagination-Limit'
-            X-Pagination-Page:
-              $ref: '#/components/headers/X-Pagination-Page'
-            RateLimit-Limit:
-              $ref: '#/components/headers/RateLimit-Limit'
-            API-Version:
-              $ref: '#/components/headers/API-Version'
-          content:
-            application/json:
-              schema:
-                $ref: "#/components/schemas/Casusoverleg"
-        "400":
-          $ref: '#/components/responses/400'
-        "401":
-          $ref: '#/components/responses/401'
-        "403":
-          $ref: '#/components/responses/403'
-        "404":
-          $ref: '#/components/responses/404'
-        "405":
-          $ref: '#/components/responses/405'
-        "415":
-          $ref: '#/components/responses/415'
-        "429":
-          $ref: '#/components/responses/429'
-        "500":
-          $ref: '#/components/responses/500'
-        "503":
-          $ref: '#/components/responses/503'
   /v1/taak:
     get:
       tags:
@@ -325,6 +220,171 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/Taak"
+        "400":
+          $ref: '#/components/responses/400'
+        "401":
+          $ref: '#/components/responses/401'
+        "403":
+          $ref: '#/components/responses/403'
+        "404":
+          $ref: '#/components/responses/404'
+        "405":
+          $ref: '#/components/responses/405'
+        "415":
+          $ref: '#/components/responses/415'
+        "429":
+          $ref: '#/components/responses/429'
+        "500":
+          $ref: '#/components/responses/500'
+        "503":
+          $ref: '#/components/responses/503'
+  /v1/uitkomstoverleg:
+    get:
+      tags:
+      - UitkomstOverleg
+      summary: Retourneert de lijst van alle UitkomstOverleg objecten
+      description: Retourneert een gepagineerde lijst van alle UitkomstOverleg objecten
+      operationId: haalAlleUitkomstOverlegOp
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/pageSize'
+      - $ref: '#/components/parameters/sortField'
+      responses:
+        "200":
+          description: OK
+          headers:
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            Warning:
+              $ref: '#/components/headers/Warning'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+            X-Pagination-Limit:
+              $ref: '#/components/headers/X-Pagination-Limit'
+            X-Pagination-Page:
+              $ref: '#/components/headers/X-Pagination-Page'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            API-Version:
+              $ref: '#/components/headers/API-Version'
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GepagineerdUitkomstOverlegLijst"
+        "400":
+          $ref: '#/components/responses/400'
+        "401":
+          $ref: '#/components/responses/401'
+        "403":
+          $ref: '#/components/responses/403'
+        "405":
+          $ref: '#/components/responses/405'
+        "415":
+          $ref: '#/components/responses/415'
+        "429":
+          $ref: '#/components/responses/429'
+        "500":
+          $ref: '#/components/responses/500'
+        "503":
+          $ref: '#/components/responses/503'
+  /v1/uitkomstoverleg-datum:
+    get:
+      tags:
+      - UitkomstOverleg
+      description: Zoek UitkomstOverleg met peildatums
+      operationId: getUitkomstOverlegOpDatum
+      parameters:
+      - $ref: '#/components/parameters/page'
+      - $ref: '#/components/parameters/pageSize'
+      - $ref: '#/components/parameters/sortField'
+      - name: peildatumGeldigheid
+        in: query
+        description: Peildatum m.b.t. materiële historie
+        schema:
+          type: string
+          format: date-time
+      - name: peildatumBeschikbaarheid
+        in: query
+        description: Peildatum m.b.t. formele historie
+        schema:
+          type: string
+          format: date-time
+      responses:
+        "200":
+          description: OK
+          headers:
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            Warning:
+              $ref: '#/components/headers/Warning'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+            X-Pagination-Limit:
+              $ref: '#/components/headers/X-Pagination-Limit'
+            X-Pagination-Page:
+              $ref: '#/components/headers/X-Pagination-Page'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            API-Version:
+              $ref: '#/components/headers/API-Version'
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GepagineerdUitkomstOverlegLijst"
+        "400":
+          $ref: '#/components/responses/400'
+        "401":
+          $ref: '#/components/responses/401'
+        "403":
+          $ref: '#/components/responses/403'
+        "405":
+          $ref: '#/components/responses/405'
+        "415":
+          $ref: '#/components/responses/415'
+        "429":
+          $ref: '#/components/responses/429'
+        "500":
+          $ref: '#/components/responses/500'
+        "503":
+          $ref: '#/components/responses/503'
+  /v1/uitkomstoverleg/{id}:
+    get:
+      tags:
+      - UitkomstOverleg
+      summary: Retourneert een UitkomstOverleg object op basis van zijn unieke identificatie
+      description: Retourneert een individueel UitkomstOverleg object op basis van
+        zijn unieke identificatie
+      operationId: haalUitkomstOverlegOp
+      parameters:
+      - name: id
+        in: path
+        description: UitkomstOverleg ID
+        required: true
+        schema:
+          type: string
+        example: 123
+      responses:
+        "200":
+          description: OK
+          headers:
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            Warning:
+              $ref: '#/components/headers/Warning'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+            X-Pagination-Limit:
+              $ref: '#/components/headers/X-Pagination-Limit'
+            X-Pagination-Page:
+              $ref: '#/components/headers/X-Pagination-Page'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            API-Version:
+              $ref: '#/components/headers/API-Version'
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/UitkomstOverleg"
         "400":
           $ref: '#/components/responses/400'
         "401":
@@ -746,87 +806,6 @@ components:
           description: Beschrijving van de fout op de parameterwaarde
           example: "Waarde is geen geldige integer."
 
-    Besluit:
-      required:
-      - id
-      - idCasusoverleg
-      - omschrijving
-      - url
-      type: object
-      properties:
-        url:
-          minLength: 1
-          type: string
-          description: URL-referentie naar de resource waarnaar verwezen wordt
-          format: uri
-          readOnly: true
-        id:
-          type: string
-          description: De unieke identificatie van het besluit.
-        omschrijving:
-          type: string
-          description: De omschrijving van het besluit.
-        idCasusoverleg:
-          type: string
-          description: Het id van het casusoverleg waarin het besluit is genomen.
-      description: |-
-        Een na overweging of beraadslaging vastgestelde beslissing van een overheidsorgaan voor een individueel of concreet geval.
-
-        Zie deze [link](https://samen-onder-handbereik.github.io/afsprakenstelsel/others/begrippenkader/#:~:text=te%20nemen%20Beslissing-,Besluit,-voorkeursterm) voor meer informatie.
-      nullable: true
-    GepagineerdBase:
-      required:
-      - pagina
-      - paginaGrootte
-      type: object
-      properties:
-        pagina:
-          minimum: 1
-          type: integer
-          description: Huidig paginanummer
-          format: int32
-        paginaGrootte:
-          maximum: 100
-          type: integer
-          description: Aantal objecten per pagina
-          format: int32
-        totaalAantal:
-          minimum: 0
-          type: integer
-          description: Totaal aantal beschikbare objecten
-          format: int32
-          nullable: true
-        sorteer:
-          type: string
-          description: Komma gescheiden lijst van velden waarop gesorteerd moet worden.
-            Door een minteken (-) voor de veldnaam te zetten wordt het veld in aflopende
-            sorteervolgorde gesorteerd.
-          example: "name,-geboorteDatum"
-        volgende:
-          type: string
-          description: Link naar de volgende pagina
-          format: uri
-          nullable: true
-          example: "http://mijn-api.org/api/v1/klanten/?pagina=4&paginaGrootte=10&sorteer=name,-geboorteDatum"
-        vorige:
-          type: string
-          description: Link naar de vorige pagina
-          format: uri
-          nullable: true
-          example: "http://mijn-api.org/api/v1/klanten/?pagina=2&paginaGrootte=10&sorteer=name,-geboorteDatum"
-      description: Basis schema voor gepagineerde resultaten
-    GepagineerdBesluitLijst:
-      required:
-      - resultaten
-      type: object
-      allOf:
-      - $ref: "#/components/schemas/GepagineerdBase"
-      - type: object
-        properties:
-          resultaten:
-            type: array
-            items:
-              $ref: "#/components/schemas/Besluit"
     Adres:
       required:
       - huisnummer
@@ -873,40 +852,10 @@ components:
             orgaan als zodanig aangewezen gedeelte van het gemeentelijk grondgebied.
       description: "Een aanduiding van een bepaalde locatie, doorgaans van een woning,\
         \ gebouw of faciliteit."
-    Betrokkene:
+    Besluit:
       required:
-      - adres
-      - burgerservicenummer
-      - naam
-      - url
-      type: object
-      properties:
-        url:
-          minLength: 1
-          type: string
-          description: URL-referentie naar de resource waarnaar verwezen wordt
-          format: uri
-          readOnly: true
-        burgerservicenummer:
-          pattern: "^[1-9]\\d{8}$"
-          type: string
-          description: Het burgerservicenummer van de betrokkene.
-        naam:
-          $ref: "#/components/schemas/Naam"
-        adres:
-          $ref: "#/components/schemas/Adres"
-      description: |-
-        Een natuurlijk of niet-natuurlijk persoon die het onderwerp is van een zaak of die een uitvoerende rol speelt in een zaak.
-
-        Zie deze [link](https://srk-begrippen.wikixl.nl/index.php/Begrip:Id-cf8a64b4-f3e7-2613-4888-90e09e2b3a17) voor meer informatie.
-    Casusoverleg:
-      required:
-      - betreft
-      - datum
-      - eindTijd
       - id
-      - notulen
-      - startTijd
+      - omschrijving
       - url
       type: object
       properties:
@@ -918,25 +867,87 @@ components:
           readOnly: true
         id:
           type: string
-          description: De unieke identificatie van het casusoverleg.
-        datum:
+          description: De unieke identificatie van het besluit.
+        omschrijving:
           type: string
-          description: De datum waarop het casusoverleg heeft plaatsgevonden.
-          format: date
-        startTijd:
-          $ref: "#/components/schemas/Time"
-        eindTijd:
-          $ref: "#/components/schemas/Time"
-        notulen:
-          type: string
-          description: De notulen van het casusoverleg.
-        betreft:
-          $ref: "#/components/schemas/Zaak"
+          description: De omschrijving van het besluit.
       description: |-
-        Een periodiek beraad waarbij meerdere bij de zaak betrokken organisaties in een samenwerking samenwerken.
+        Een na overweging of beraadslaging vastgestelde beslissing van een overheidsorgaan voor een individueel of concreet geval.
 
-        Zie deze [link](https://samen-onder-handbereik.github.io/afsprakenstelsel/others/begrippenkader/#casusoverleg:~:text=digitaal%20is%20opgeslagen.-,Casusoverleg,-voorkeursterm) voor meer informatie.
-    GepagineerdCasusoverlegLijst:
+        Zie deze [link](https://samen-onder-handbereik.github.io/afsprakenstelsel/others/begrippenkader/#:~:text=te%20nemen%20Beslissing-,Besluit,-voorkeursterm) voor meer informatie.
+      nullable: true
+    Betrokkene:
+      required:
+      - adres
+      - id
+      - naam
+      - persoonIdentificatie
+      - url
+      type: object
+      properties:
+        id:
+          minLength: 1
+          type: string
+          description: Unieke identificatie van de resource waarnaar verwezen wordt
+          readOnly: true
+        url:
+          minLength: 1
+          type: string
+          description: URL-referentie naar de resource waarnaar verwezen wordt
+          format: uri
+          readOnly: true
+        naam:
+          $ref: "#/components/schemas/Naam"
+        adres:
+          $ref: "#/components/schemas/Adres"
+        persoonIdentificatie:
+          $ref: "#/components/schemas/PersoonIdentificatie"
+      description: |-
+        Een natuurlijk of niet-natuurlijk persoon die het onderwerp is van een zaak of die een uitvoerende rol speelt in een zaak.
+
+        Zie deze [link](https://srk-begrippen.wikixl.nl/index.php/Begrip:Id-cf8a64b4-f3e7-2613-4888-90e09e2b3a17) voor meer informatie.
+    GepagineerdBase:
+      required:
+      - pagina
+      - paginaGrootte
+      type: object
+      properties:
+        pagina:
+          minimum: 1
+          type: integer
+          description: Huidig paginanummer
+          format: int32
+        paginaGrootte:
+          maximum: 100
+          type: integer
+          description: Aantal objecten per pagina
+          format: int32
+        totaalAantal:
+          minimum: 0
+          type: integer
+          description: Totaal aantal beschikbare objecten
+          format: int32
+          nullable: true
+        sorteer:
+          type: string
+          description: Komma gescheiden lijst van velden waarop gesorteerd moet worden.
+            Door een minteken (-) voor de veldnaam te zetten wordt het veld in aflopende
+            sorteervolgorde gesorteerd.
+          example: "name,-geboorteDatum"
+        volgende:
+          type: string
+          description: Link naar de volgende pagina
+          format: uri
+          nullable: true
+          example: "http://mijn-api.org/api/v1/klanten/?pagina=4&paginaGrootte=10&sorteer=name,-geboorteDatum"
+        vorige:
+          type: string
+          description: Link naar de vorige pagina
+          format: uri
+          nullable: true
+          example: "http://mijn-api.org/api/v1/klanten/?pagina=2&paginaGrootte=10&sorteer=name,-geboorteDatum"
+      description: Basis schema voor gepagineerde resultaten
+    GepagineerdUitkomstOverlegLijst:
       required:
       - resultaten
       type: object
@@ -947,7 +958,7 @@ components:
           resultaten:
             type: array
             items:
-              $ref: "#/components/schemas/Casusoverleg"
+              $ref: "#/components/schemas/UitkomstOverleg"
     Naam:
       required:
       - geslachtsnaam
@@ -991,10 +1002,17 @@ components:
         deze (rechtens) aan het maatschappelijk verkeer deel neemt.
     Organisatie:
       required:
+      - id
       - naam
+      - organisatieIdentificatie
       - url
       type: object
       properties:
+        id:
+          minLength: 1
+          type: string
+          description: Unieke identificatie van de resource waarnaar verwezen wordt
+          readOnly: true
         url:
           minLength: 1
           type: string
@@ -1004,19 +1022,64 @@ components:
         naam:
           type: string
           description: De naam van de organisatie.
-        oin:
-          type: string
+        organisatieIdentificatie:
+          $ref: "#/components/schemas/OrganisatieIdentificatie"
       description: |-
         Een instelling of instantie die werkzaamheden uitvoert op het gebied van het sociaal domein of aanpalende domeinen.
 
         Zie deze [link](https://samen-onder-handbereik.github.io/afsprakenstelsel/others/begrippenkader/#organisatie:~:text=van%20een%20Plan.-,Organisatie,-voorkeursterm) voor meer informatie.
+    OrganisatieIdentificatie:
+      required:
+      - id
+      - identificatieType
+      - identificatieWaarde
+      - url
+      type: object
+      properties:
+        id:
+          minLength: 1
+          type: string
+          description: Unieke identificatie van de resource waarnaar verwezen wordt
+          readOnly: true
+        url:
+          minLength: 1
+          type: string
+          description: URL-referentie naar de resource waarnaar verwezen wordt
+          format: uri
+          readOnly: true
+        identificatieType:
+          type: string
+        identificatieWaarde:
+          type: string
+    PersoonIdentificatie:
+      required:
+      - id
+      - identificatieType
+      - identificatieWaarde
+      - url
+      type: object
+      properties:
+        id:
+          minLength: 1
+          type: string
+          description: Unieke identificatie van de resource waarnaar verwezen wordt
+          readOnly: true
+        url:
+          minLength: 1
+          type: string
+          description: URL-referentie naar de resource waarnaar verwezen wordt
+          format: uri
+          readOnly: true
+        identificatieType:
+          type: string
+        identificatieWaarde:
+          type: string
     Taak:
       required:
       - belegdBij
       - conditie
       - heeftBetrekkingOp
       - id
-      - idCasusoverleg
       - informering
       - omschrijving
       - url
@@ -1043,9 +1106,6 @@ components:
           description: "Aanduiding van de mate en wijze waarop de betrokkene is geï\
             nformeerd over de voorgenomen of uitgevoerde taak, inclusief – indien\
             \ van toepassing – de reden waarom informering achterwege is gebleven."
-        idCasusoverleg:
-          type: string
-          description: Het id van het casusoverleg waarin tot de taak is besloten.
         heeftBetrekkingOp:
           $ref: "#/components/schemas/Betrokkene"
         belegdBij:
@@ -1055,29 +1115,16 @@ components:
 
         Zie deze [link](https://samen-onder-handbereik.github.io/afsprakenstelsel/others/begrippenkader/#taak:~:text=Gemma%20bedrijfsobject-,Taak,-voorkeursterm) voor meer informatie.
       nullable: true
-    Time:
+    UitkomstOverleg:
       required:
+      - beginGeldigheid
+      - beschikbaarTot
+      - beschikbaarVanaf
+      - eindeGeldigheid
       - id
+      - notulen
       - url
-      type: object
-      properties:
-        id:
-          minLength: 1
-          type: string
-          description: Unieke identificatie van de resource waarnaar verwezen wordt
-          readOnly: true
-        url:
-          minLength: 1
-          type: string
-          description: URL-referentie naar de resource waarnaar verwezen wordt
-          format: uri
-          readOnly: true
-      description: De eindtijd van het casusoverleg.
-    Zaak:
-      required:
-      - id
-      - startDatum
-      - url
+      - versie
       type: object
       properties:
         url:
@@ -1088,23 +1135,57 @@ components:
           readOnly: true
         id:
           type: string
-          description: De unieke identificatie van de zaak.
-        startDatum:
+          description: De unieke identificatie van de UitkomstOverleg.
+        versie:
+          type: number
+          description: De versie van de Uitkomst OVerleg.
+        notulen:
           type: string
-          description: De datum waarop de zaak is gestart.
-          format: date
-        heeftTaak:
-          type: array
-          items:
-            $ref: "#/components/schemas/Taak"
-        heeftBesluit:
+          description: De notulen van het casusoverleg.
+        beginGeldigheid:
+          type: string
+          description: Het tijdstip vanaf wanneer de inhoud van deze versie van de
+            UitkomstOverleg materieel als geldig wordt beschouwd.
+          format: date-time
+        eindeGeldigheid:
+          type: string
+          description: Het tijdstip vanaf wanneer de inhoud van deze versie van de
+            UitkomstOverleg niet langer materieel als geldig wordt beschouwd.
+          format: date-time
+        beschikbaarVanaf:
+          type: string
+          description: Het tijdstip vanaf wanneer deze versie van de UitkomstOverleg
+            beschikbaar is voor raadpleging.
+          format: date-time
+        beschikbaarTot:
+          type: string
+          description: Het tijdstip vanaf wanneer deze versie van de UitkomstOverleg
+            niet langer beschikbaar is voor raadpleging.
+          format: date-time
+        levertBesluit:
           type: array
           items:
             $ref: "#/components/schemas/Besluit"
+        levertTaak:
+          type: array
+          items:
+            $ref: "#/components/schemas/Taak"
       description: |-
-        Een samenhangende hoeveelheid werk met een welgedefinieerde aanleiding en een welgedefinieerd eindresultaat, waarvan kwaliteit en doorlooptijd bewaakt moeten worden.
+        Een bundeling van de resultaten van een uitgevoerd casusoverleg. De UitkomstOverleg bevat een tekstuele beschrijving van de resultaten, en een beschrijving van de genomen besluiten en de toegewezen taken.
 
-        Zie deze [link](https://samen-onder-handbereik.github.io/afsprakenstelsel/others/begrippenkader/#zaak:~:text=artikel%209%3A28-,Zaak,-voorkeursterm) voor meer informatie.
+        Zie deze (nog dode) link voor meer informatie.
+    GepagineerdBesluitLijst:
+      required:
+      - resultaten
+      type: object
+      allOf:
+      - $ref: "#/components/schemas/GepagineerdBase"
+      - type: object
+        properties:
+          resultaten:
+            type: array
+            items:
+              $ref: "#/components/schemas/Besluit"
     GepagineerdTaakLijst:
       required:
       - resultaten
@@ -1129,3 +1210,38 @@ components:
             type: array
             items:
               $ref: "#/components/schemas/Zaak"
+    Zaak:
+      required:
+      - id
+      - omschrijving
+      - startDatum
+      - url
+      type: object
+      properties:
+        url:
+          minLength: 1
+          type: string
+          description: URL-referentie naar de resource waarnaar verwezen wordt
+          format: uri
+          readOnly: true
+        id:
+          type: string
+          description: De unieke identificatie van de zaak.
+        startDatum:
+          type: string
+          description: De datum waarop de zaak is gestart.
+          format: date
+        omschrijving:
+          type: string
+        heeftTaak:
+          type: array
+          items:
+            $ref: "#/components/schemas/Taak"
+        heeftBesluit:
+          type: array
+          items:
+            $ref: "#/components/schemas/Besluit"
+      description: |-
+        Een samenhangende hoeveelheid werk met een welgedefinieerde aanleiding en een welgedefinieerd eindresultaat, waarvan kwaliteit en doorlooptijd bewaakt moeten worden.
+
+        Zie deze [link](https://samen-onder-handbereik.github.io/afsprakenstelsel/others/begrippenkader/#zaak:~:text=artikel%209%3A28-,Zaak,-voorkeursterm) voor meer informatie.
