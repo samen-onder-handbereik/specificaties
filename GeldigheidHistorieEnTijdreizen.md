@@ -1,4 +1,5 @@
-## Inleiding
+## Geldigheid, historie en tijdreizen
+### Inleiding
 
 Binnen Samen Onder Handbereik (SOH) wordt informatie uitgewisseld tussen
 organisaties die samenwerken binnen het domein Jeugd, Zorg en
@@ -21,9 +22,9 @@ generiek toepasbaar op andere samenwerkfuncties. De concrete afspraken
 over gegevensmodellering, API's en verwerking zijn opgenomen in de
 bijbehorende specificaties.
 
-## Begrippen en uitgangspunten
+### Begrippen en uitgangspunten
 
-### Materiële Historie
+#### Materiële Historie
 
 De **Materiële Historie** beschrijft vanaf welk moment bepaalde
 informatie in de werkelijkheid of binnen het betreffende domein geldig
@@ -36,7 +37,7 @@ beschouwd.
 Een nieuwe versie krijgt een eigen beginmoment van geldigheid. Vanaf dat
 moment vervangt deze versie de voorgaande versie.
 
-### Formele Historie
+#### Formele Historie
 
 De **Formele Historie** beschrijft vanaf welk moment bepaalde informatie
 formeel in een systeem bekend en beschikbaar is.
@@ -55,7 +56,7 @@ Deze momenten hoeven niet samen te vallen. Een versie kan al via de
 Inzage-API beschikbaar zijn, terwijl SOH de melding daarover nog niet
 heeft verwerkt.
 
-### Twee tijdsdimensies
+#### Twee tijdsdimensies
 
 Materiële Historie en Formele Historie zijn twee verschillende
 tijdsdimensies. Ze beantwoorden verschillende vragen:
@@ -68,7 +69,7 @@ tijdsdimensies. Ze beantwoorden verschillende vragen:
 Door beide tijdsdimensies vast te leggen, kan informatie vanuit
 verschillende historische perspectieven worden geraadpleegd.
 
-### Versies en identiteit
+#### Versies en identiteit
 
 Er wordt onderscheid gemaakt tussen:
 
@@ -103,7 +104,7 @@ relatie maakt de afstammingslijn van de versies expliciet. Zij vervangt
 niet de gedeelde identifier en legt op zichzelf ook niet vast vanaf
 wanneer een versie geldig of formeel beschikbaar is.
 
-## Levensloop van een Uitkomst Overleg
+### Levensloop van een Uitkomst Overleg
 
 Bij het beschikbaar komen van een nieuwe versie worden drie momenten
 onderscheiden.
@@ -119,7 +120,7 @@ onderscheiden.
 
 Deze momenten hebben verschillende betekenissen.
 
-### t0 -- Beschikbaar in het bronsysteem
+#### t0 -- Beschikbaar in het bronsysteem
 
 Op t0 wordt de nieuwe versie formeel beschikbaar in het bronsysteem.
 Vanaf dat moment kan een deelnemer de versie via de Inzage-API opvragen.
@@ -131,7 +132,7 @@ De versie krijgt daarnaast een beginmoment van Materiële Historie. Dat
 moment hoeft niet gelijk te zijn aan t0: het beschrijft wanneer de
 inhoud materieel geldig is.
 
-### t1 -- Aanmaken en publiceren van het CloudEvent
+#### t1 -- Aanmaken en publiceren van het CloudEvent
 
 Na het beschikbaar komen van de nieuwe versie maakt het bronsysteem een
 CloudEvent aan. Dit event informeert de buitenwereld over het feit dat
@@ -154,7 +155,7 @@ verzonden (t1) heeft een andere betekenis. Dat kan voor technische
 monitoring en diagnose relevant zijn, maar is niet het tijdstip waarop
 de versie formeel beschikbaar kwam.
 
-### t2 -- Verwerking door SOH
+#### t2 -- Verwerking door SOH
 
 SOH ontvangt het CloudEvent en verwerkt de daarin opgenomen gegevens.
 Op basis daarvan wordt de Knowledge Graph bijgewerkt. De gegevens over
@@ -171,7 +172,7 @@ Het is daarom van belang dat SOH ook het eigen verwerkingstijdstip
 registreert. Het CloudEvent-attribuut `time` kan daarvoor niet worden
 gebruikt: dat bevat immers het registratiemoment in het bronsysteem.
 
-### Overzicht van de momenten
+#### Overzicht van de momenten
 
 | Moment | Gebeurtenis | Betekenis |
 |---|---|---|
@@ -182,7 +183,7 @@ gebruikt: dat bevat immers het registratiemoment in het bronsysteem.
 De momenten t0, t1 en t2 kunnen dicht bij elkaar liggen, maar dat hoeft
 niet. Met name tussen t1 en t2 kan enige tijd verstrijken.
 
-## Nieuwe versie zonder terugwerkende kracht
+### Nieuwe versie zonder terugwerkende kracht
 
 Een organisatie stelt op 10 maart een Uitkomst Overleg beschikbaar. De
 inhoud is vanaf dat moment materieel geldig.
@@ -211,7 +212,7 @@ moment waarop die versie via de Inzage-API beschikbaar komt.
 Wanneer de nieuwe versie ook in SOH is verwerkt, kan de Knowledge Graph
 beide versies historisch beschikbaar houden.
 
-## Versie al beschikbaar, maar nog niet verwerkt door SOH
+### Versie al beschikbaar, maar nog niet verwerkt door SOH
 
 Een organisatie stelt op 15 maart om 10:00 uur een nieuwe versie van een
 Uitkomst Overleg beschikbaar via de Inzage-API.
@@ -248,7 +249,7 @@ beschikbaarheid in de Knowledge Graph zijn dus verschillende zaken.
 Deze moeten bij de beschrijving en raadpleging van historische
 informatie afzonderlijk worden beschouwd.
 
-## Tijdreizen en raadpleging
+### Tijdreizen en raadpleging
 
 Wanneer zowel Materiële Historie als Formele Historie worden vastgelegd,
 kan informatie vanuit verschillende historische perspectieven worden
@@ -262,7 +263,7 @@ twee peildata:
 -   **Formele peildatum:** het tijdstip waarvoor wordt gevraagd welke
     informatie formeel bekend was.
 
-### Combinatie van peildata
+#### Combinatie van peildata
 
 Door beide peildata te combineren, kan niet alleen worden vastgesteld
 welke informatie op een bepaald moment materieel geldig was, maar ook
@@ -313,7 +314,7 @@ Knowledge Graph heeft opgenomen.
 Dit voorbeeld laat zien waarom de Formele Historie van het bronsysteem
 en die van de Knowledge Graph afzonderlijk moeten worden beschouwd.
 
-### Toepassing op de Inzage-API
+#### Toepassing op de Inzage-API
 
 De Inzage-API biedt toegang tot de volledige inhoud van een Uitkomst
 Overleg.
@@ -335,7 +336,7 @@ De precieze API-afspraken, waaronder de omgang met ontbrekende
 parameters en de betekenis van een peildatum in de toekomst, worden
 uitgewerkt in de Inzage-API-specificatie.
 
-### Toepassing op de Queryfunctionaliteit
+#### Toepassing op de Queryfunctionaliteit
 
 De Queryfunctionaliteit bevraagt de Knowledge Graph van SOH.
 
@@ -358,12 +359,12 @@ van het systeem waarop de raadpleging betrekking heeft:
 -   bij de Queryfunctionaliteit: Formele Historie in de Knowledge Graph
     van SOH.
 
-## Gevolgen voor het informatiemodel en de provenance
+### Gevolgen voor het informatiemodel en de provenance
 
 De uitgangspunten voor historie en versies hebben gevolgen voor het
 informatiemodel van SOH.
 
-### Uitkomst Overleg en versies
+#### Uitkomst Overleg en versies
 
 Iedere versie van een Uitkomst Overleg wordt als afzonderlijke
 `prov:Entity`-node in de Knowledge Graph vastgelegd. De node heeft:
@@ -434,7 +435,7 @@ versie wordt toegevoegd. Dit geldt afzonderlijk voor de Materiële
 Historie, de Formele Historie in het bronsysteem en de Formele Historie
 in de Knowledge Graph van SOH.
 
-### Provenance van beschikbaarstelling
+#### Provenance van beschikbaarstelling
 
 De provenance-activiteit `BeschikbaarStellenUitkomstOverleg`
 beschrijft de beschikbaarstelling van een Uitkomst Overleg.
@@ -451,7 +452,7 @@ Daarbij moet ook duidelijk zijn dat het beschikbaar stellen van de
 inhoud via de Inzage-API iets anders is dan het publiceren van een
 CloudEvent dat die beschikbaarheid meldt.
 
-### Provenance van verwerking door SOH
+#### Provenance van verwerking door SOH
 
 Naast de beschikbaarstellingsactiviteit in het bronsysteem legt SOH
 vast wanneer een CloudEvent is verwerkt en wanneer de betreffende
@@ -464,7 +465,7 @@ De precieze modellering daarvan wordt uitgewerkt. Het uitgangspunt is
 dat het verwerkingstijdstip in SOH niet wordt verward met het
 registratietijdstip in het bronsysteem.
 
-## Samenvatting van de uitgangspunten
+### Samenvatting van de uitgangspunten
 
 De belangrijkste uitgangspunten voor het omgaan met geldigheid,
 historie en tijdreizen binnen SOH zijn:
