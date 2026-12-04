@@ -473,12 +473,12 @@ historie en tijdreizen binnen SOH zijn:
 1.  SOH ondersteunt zowel Materiële Historie als Formele Historie.
 2.  Deze twee tijdsdimensies worden als generieke uitgangspunten
     gehanteerd bij de samenwerkfuncties.
-3.  Een Uitkomst Overleg heeft een stabiele identiteit; wijzigingen in
+3.  Een informatieobject heeft een stabiele identiteit; wijzigingen in
     de inhoud leiden tot afzonderlijke versies.
 4.  Iedere versie wordt als afzonderlijke node met een eigen UUIDv7
-    als `@id` in de Knowledge Graph opgenomen. De eigenschap
-    `soh:UitkomstOverleg.identifier` heeft voor alle versies van
-    hetzelfde Uitkomst Overleg dezelfde waarde.
+    als `@id` in de Knowledge Graph opgenomen. De samenwerkfunctie-
+    specifieke identificatie-eigenschap heeft voor alle versies van
+    hetzelfde informatieobject dezelfde waarde.
 5.  Een nieuwe versie die voortbouwt op een eerdere versie verwijst
     met `prov:wasDerivedFrom` naar die eerdere versie.
 6.  Een nieuwe versie vervangt de eerdere versie volledig vanaf het
@@ -497,7 +497,7 @@ historie en tijdreizen binnen SOH zijn:
     Materiële als een Formele peildatum.
 12. De Queryfunctionaliteit houdt rekening met de Formele Historie zoals
     die in de Knowledge Graph van SOH is vastgelegd.
-13. Het beschikbaar stellen van de inhoud via de Inzage-API en het
+13. Het beschikbaar stellen van informatie via de Inzage-API en het
     bekendmaken van die beschikbaarheid via een CloudEvent zijn twee
     verschillende gebeurtenissen.
 14. Alleen beginmomenten worden vastgelegd; eindmomenten worden
