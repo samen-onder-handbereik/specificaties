@@ -4,7 +4,7 @@ Gebruik deze Leeswijzer om te bepalen welke specificaties relevant zijn voor je 
 
 Binnen Samen Onder Handbereik wordt een knowledge graph gebruikt om informatie die via gebeurtenissen wordt uitgewisseld in onderlinge samenhang vast te leggen en bevraagbaar te maken. In de knowledge graph worden gegevens over objecten, betrokkenen, organisaties en activiteiten met elkaar verbonden. Zo kunnen informatievragen worden beantwoord op basis van de vastgelegde gegevens en hun onderlinge relaties.
 
-Het **Knowledge graph-model** beschrijft welke objecten en relaties in de knowledge graph worden onderscheiden. De **Graph Build Specification** beschrijft hoe de graph op basis van de uitgewisselde gebeurtenissen wordt opgebouwd. Het hoofdstuk [Geldigheid, historie en tijdreizen](#geldigheidhistorieentijdreizen) beschrijft hoe Materiële Historie en Formele Historie zich tot elkaar verhouden en hoe informatie vanuit verschillende historische perspectieven kan worden geraadpleegd. De knowledge graph is geen opslagplaats voor de oorspronkelijke CloudEvents, maar een samenhangende representatie van de informatie die uit die gebeurtenissen wordt afgeleid en vastgelegd.
+Het **Knowledge graph-model** beschrijft welke objecten en relaties in de knowledge graph worden onderscheiden. De **Graph Build Specification** beschrijft hoe de graph op basis van de uitgewisselde gebeurtenissen wordt opgebouwd. Het hoofdstuk [Geldigheid, historie en tijdreizen](#geldigheidhistorieentijdreizen) beschrijft hoe materiële geldigheid en formele beschikbaarheid worden onderscheiden, hoe de historie in het bronsysteem en de Knowledge graph wordt bijgehouden en hoe informatie vanuit verschillende historische perspectieven kan worden geraadpleegd. De knowledge graph is geen opslagplaats voor de oorspronkelijke CloudEvents, maar een samenhangende representatie van de informatie die uit die gebeurtenissen wordt afgeleid en vastgelegd.
 
 ## Waar moet je zijn?
 
@@ -32,7 +32,7 @@ Hieronder staat per inhoudelijk hoofdstuk wat je er kunt vinden en wanneer het r
 | [Generiek patroon voor asynchrone interacties](#asynchroneinteracties) | Om te begrijpen hoe asynchrone interacties worden aangeboden, verwerkt en gevolgd, en hoe resultaten beschikbaar komen. |
 | [Knowledge graph-model](#knowledgegraphmodel) | Om te begrijpen hoe informatie binnen SOH in een knowledge graph wordt gestructureerd en welke objecten en relaties daarin worden onderscheiden. |
 | [Graph Build Specification](#graphbuildspecification) | Om te begrijpen hoe informatie uit gebeurtenissen wordt verwerkt en vastgelegd in de knowledge graph. |
-| [Geldigheid, historie en tijdreizen](#geldigheidhistorieentijdreizen) | Om te begrijpen hoe materiële en formele historie worden onderscheiden en hoe informatie vanuit verschillende historische perspectieven kan worden geraadpleegd. |
+| [Geldigheid, historie en tijdreizen](#geldigheidhistorieentijdreizen) | Om te begrijpen hoe materiële geldigheid en formele beschikbaarheid worden onderscheiden, hoe de historie in het bronsysteem en de Knowledge graph wordt bijgehouden en hoe informatie vanuit verschillende historische perspectieven kan worden geraadpleegd. |
 | [Uitwisselen Melding](#mld) | Om de technische uitwerking van deze samenwerkfunctie te raadplegen. Let op: deze beschrijving wordt herzien en is op onderdelen verouderd. |
 | [Uitwisselen Uitkomst Overleg](#uuo) | Om de gebeurtenissen, gegevens, informatievragen en inzagemogelijkheden van deze samenwerkfunctie te begrijpen. |
 

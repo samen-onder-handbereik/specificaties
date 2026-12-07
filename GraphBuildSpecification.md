@@ -47,8 +47,15 @@ identificaties onderscheiden:
 
 -   `CloudEvent.id` identificeert het CloudEvent zelf;
 -   de JSON-LD-eigenschap `@id` identificeert een node in de Knowledge graph;
--   domeineigenschappen, zoals `soh:Casusoverleg.identifier`, kunnen een
-    object identificeren binnen een bronsysteem.
+-   domeineigenschappen, zoals `soh:Casusoverleg.identifier`, identificeren
+    een domeinobject binnen de context van het betreffende objecttype.
+
+Een domeinidentifier is dus niet noodzakelijk uniek over alle
+objecttypen heen. De combinatie van objecttype en domeinidentifier
+identificeert het domeinobject. Dezelfde identifierwaarde kan bijvoorbeeld
+voorkomen bij een `soh:Casusoverleg` en een `soh:UitkomstOverleg`. Als een
+identifier buiten de context van het objecttype wordt uitgewisseld, moet
+ook die context duidelijk zijn.
 
 Deze identificaties hebben ieder hun eigen betekenis en worden niet
 onderling vervangen.
@@ -93,6 +100,11 @@ De Activity bevat minimaal:
 -   een eigen UUIDv7 als technische node-identificatie (`@id`);
 -   het type activiteit;
 -   een verwijzing naar het oorspronkelijke CloudEvent.
+
+Aanvullende eigenschappen van de Activity, waaronder een
+activiteitsspecifiek tijdstip, worden bepaald door de
+samenwerkfunctie-specifieke mapping. Het tijdstip van de Activity is
+onderscheiden van `CloudEvent.time`.
 
 Voorbeeld:
 
@@ -289,3 +301,12 @@ De volgende onderwerpen worden verder uitgewerkt:
 -   validatieregels;
 -   query's;
 -   verwerking van wijzigingen en nieuwe versies van informatieobjecten.
+
+Voor de betekenis en verwerking van materiële geldigheid, formele
+beschikbaarheid in het bronsysteem en historie in de Knowledge graph
+gelden de uitgangspunten uit [Geldigheid, historie en tijdreizen](GeldigheidHistorieEnTijdreizen.md).
+De samenwerkfunctie-specifieke mapping bepaalt hoe de betreffende
+tijdseigenschappen in de graph worden opgenomen. Begin- en eindmomenten
+worden per historisch perspectief afzonderlijk behandeld; een eindmoment
+kan alleen uit het beginmoment van een volgende versie worden afgeleid
+als de opeenvolging eenduidig is en er geen onderbreking is.

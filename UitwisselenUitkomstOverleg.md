@@ -107,7 +107,7 @@ De CloudEvent wordt als JSON-object geserialiseerd volgens CloudEvents 1.0.
 | `id` | Gebruik een UUIDv7 als unieke identificatie van dit CloudEvent binnen de context van `source`, als UUID-string zonder `urn:uuid:`-prefix. Dit is een aanvullende afspraak voor deze samenwerkfunctie en geen algemene CloudEvents-eis. Het id is niet de identifier van een graph-object. |
 | `source` | Gebruik een URI-reference die het systeem identificeert dat het event registreert en publiceert. Gebruik de afgesproken identificatie van het bronsysteem. |
 | `type` | Gebruik exact `nl.jzv.uitwisselen-uitkomst-overleg.uitkomst-beschikbaar-gesteld`. |
-| `time` | Neem het registratietijdstip op als RFC 3339-datumtijd. Dit hoeft niet gelijk te zijn aan het tijdstip van de activiteit. |
+| `time` | Verplicht. Neem als RFC 3339-datumtijd het tijdstip waarop de gemelde gebeurtenis heeft plaatsgevonden. Voor dit event is dat het moment waarop de Uitkomst Overleg daadwerkelijk via de Inzage-API beschikbaar komt. Dit tijdstip is gelijk aan `soh:BeschikbaarStellenUitkomstOverleg.tijdstip` en `soh:UitkomstOverleg.beschikbaarVanaf`. Het is niet het tijdstip waarop het CloudEvent wordt verzonden of technisch wordt aangemaakt. |
 | `subject` | Neem de identifier op van het Casusoverleg waarop de vastgelegde Uitkomst Overleg betrekking heeft, zoals die bekend is in het zaaksysteem van de organisatie die de vastlegging beschikbaar stelt. Dit is niet de technische `@id` van de graph-node en ook geen afzonderlijke identifier van de vastlegging. |
 | `datacontenttype` | Gebruik `application/ld+json`. CloudEvents vereist dit attribuut niet in alle gevallen; binnen deze samenwerkfunctie is het verplicht. |
 | `dataschema` | Gebruik `https://samen-onder-handbereik.github.io/specificaties/jsonschema/prov-jsonld.schema.json`. Dit is een aanvullende afspraak voor deze samenwerkfunctie. |
@@ -163,7 +163,7 @@ uitgewerkt in de Graph Build Specification.
 | `soh:UitkomstOverleg.identifier` | Verplicht. Domeinidentifier van de Uitkomst Overleg. Deze waarde blijft gelijk voor alle versies van dezelfde Uitkomst Overleg. |
 | `soh:hoortBijCasusoverleg` | Verplicht. Verwijst naar de opgenomen `Casusoverleg`-node waarop deze vastlegging betrekking heeft. |
 | `soh:heeftBetrokkene` | Verplicht. Verwijst naar de opgenomen Betrokkene-node. |
-| `soh:UitkomstOverleg.beschikbaarVanaf` | Optioneel. Het tijdstip vanaf wanneer deze Uitkomst Overleg via de Inzage-API raadpleegbaar is, als RFC 3339-datumtijd. Dit is het begin van de beschikbaarheidsperiode en hoeft niet samen te vallen met het tijdstip waarop de beschikbaarstellingsactiviteit heeft plaatsgevonden. |
+| `soh:UitkomstOverleg.beschikbaarVanaf` | Verplicht. Het tijdstip vanaf wanneer deze Uitkomst Overleg via de Inzage-API raadpleegbaar is, als RFC 3339-datumtijd. Voor dit event is dit hetzelfde moment als `CloudEvent.time` en `soh:BeschikbaarStellenUitkomstOverleg.tijdstip`. |
 
 De domeinidentifier van een Uitkomst Overleg en die van het bijbehorende Casusoverleg worden onafhankelijk van elkaar toegekend. De identifiers hoeven niet noodzakelijk verschillende waarden te hebben. De uniciteit van een domeinidentifier geldt binnen het betreffende objecttype. De combinatie van objecttype en domeinidentifier maakt duidelijk welk domeinobject wordt aangeduid. De technische `@id` identificeert daarnaast iedere afzonderlijke node in de Knowledge graph.
 
@@ -208,7 +208,7 @@ relaties te voorkomen.
 |---|---|
 | `@id` | Verplicht. Eigen URI die de provenance-activiteit identificeert. |
 | `@type` | Verplicht: zowel `prov:Activity` als `soh:BeschikbaarStellenUitkomstOverleg`. |
-| `soh:BeschikbaarStellenUitkomstOverleg.tijdstip` | Optioneel wanneer het daadwerkelijke tijdstip niet bekend of beschikbaar is. Indien aanwezig: RFC 3339-datumtijd en het tijdstip waarop de beschikbaarstellingsactiviteit plaatsvond. |
+| `soh:BeschikbaarStellenUitkomstOverleg.tijdstip` | Verplicht. RFC 3339-datumtijd van het moment waarop de beschikbaarstelling is voltooid en de Uitkomst Overleg daadwerkelijk via de Inzage-API raadpleegbaar is. Dit is hetzelfde moment als `CloudEvent.time` en `soh:UitkomstOverleg.beschikbaarVanaf`. |
 | `prov:wasAssociatedWith` | Verplicht. Verwijst naar de Organisatie-node die de activiteit heeft uitgevoerd. |
 | `soh:steltBeschikbaar` | Verwijst naar de UitkomstOverleg-node die beschikbaar wordt gesteld. |
 
@@ -325,6 +325,7 @@ om de node in de Knowledge Graph technisch te identificeren.
           "soh:UitkomstOverleg"
         ],
         "soh:UitkomstOverleg.identifier": "UO-2026-12345",
+        "soh:UitkomstOverleg.beschikbaarVanaf": "2026-10-15T10:30:00Z",
         "soh:heeftBetrokkene": {
           "@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e55"
         },
@@ -402,7 +403,7 @@ raadpleging van de inhoud wordt als afzonderlijke activiteit vastgelegd.
 | `id` | Gebruik een UUIDv7 als unieke identificatie van dit CloudEvent binnen de context van `source`, als UUID-string zonder `urn:uuid:`-prefix. Dit is een aanvullende afspraak voor deze samenwerkfunctie en geen algemene CloudEvents-eis. Het id is niet de identifier van een graph-object. |
 | `source` | Gebruik een URI-reference die het systeem identificeert dat het event registreert en publiceert. Gebruik de afgesproken identificatie van het bronsysteem. |
 | `type` | Gebruik exact `nl.jzv.uitwisselen-uitkomst-overleg.uitkomst-ingezien`. |
-| `time` | Neem het registratietijdstip op als RFC 3339-datumtijd. |
+| `time` | Verplicht. Neem als RFC 3339-datumtijd het tijdstip waarop de Uitkomst Overleg daadwerkelijk via de Inzage-API is geraadpleegd. Dit is hetzelfde moment als `soh:InzienUitkomstOverleg.tijdstip` en niet het tijdstip waarop het CloudEvent wordt verzonden of technisch wordt aangemaakt. |
 | `subject` | Neem de identifier op van het Casusoverleg waarop de ingeziene vastlegging betrekking heeft, zoals die bekend is in het zaaksysteem van de organisatie die de vastlegging beschikbaar stelt. Dit is niet de technische `@id` van de graph-node en ook geen afzonderlijke identifier van de vastlegging. |
 | `datacontenttype` | Gebruik `application/ld+json`. CloudEvents vereist dit attribuut niet in alle gevallen; binnen deze samenwerkfunctie is het verplicht. |
 | `dataschema` | Gebruik `https://samen-onder-handbereik.github.io/specificaties/jsonschema/prov-jsonld.schema.json`. Dit is een aanvullende afspraak voor deze samenwerkfunctie. |
@@ -428,7 +429,7 @@ Elk object heeft een eigen `@id`, die de node in de Knowledge graph identificeer
 |---|---|
 | `@id` | Verplicht. Eigen URI die de inzageactiviteit identificeert. |
 | `@type` | Verplicht: zowel `prov:Activity` als `soh:InzienUitkomstOverleg`. |
-| `soh:InzienUitkomstOverleg.tijdstip` | Het daadwerkelijke tijdstip van inzage, als RFC 3339-datumtijd wanneer opgenomen. |
+| `soh:InzienUitkomstOverleg.tijdstip` | Verplicht. Het daadwerkelijke tijdstip waarop de Uitkomst Overleg via de Inzage-API is geraadpleegd, als RFC 3339-datumtijd. Dit is hetzelfde moment als `CloudEvent.time`. |
 | `prov:used` | Verwijst naar de `UitkomstOverleg` die is ingezien. |
 | `prov:wasAssociatedWith` | Verwijst naar de Organisatie die de inzage heeft uitgevoerd. |
 
@@ -560,7 +561,7 @@ opgenomen Organisatie-node.
 
 #### Aandachtspunten
 
-- Het CloudEvent `time` beschrijft de registratie van het event; `soh:InzienUitkomstOverleg.tijdstip` beschrijft het daadwerkelijke tijdstip van inzage. Deze waarden kunnen verschillen.
+- Het CloudEvent `time` en `soh:InzienUitkomstOverleg.tijdstip` beschrijven hetzelfde moment: het tijdstip waarop de Uitkomst Overleg daadwerkelijk via de Inzage-API is geraadpleegd.
 - De organisatie die de inzage uitvoert, hoeft niet dezelfde te zijn als het systeem dat het event publiceert.
 - De inhoud van de Uitkomst Overleg wordt niet in dit event opgenomen.
 
@@ -587,7 +588,7 @@ beschikbaar is gesteld.
 | `id` | Gebruik een UUIDv7 als unieke identificatie van dit CloudEvent binnen de context van `source`, als UUID-string zonder `urn:uuid:`-prefix. Dit is een aanvullende afspraak voor deze samenwerkfunctie en geen algemene CloudEvents-eis. Het id is niet de identifier van een graph-object. |
 | `source` | Gebruik een URI-reference die het systeem identificeert dat het event registreert en publiceert. Gebruik de afgesproken identificatie van het bronsysteem. |
 | `type` | Gebruik exact `nl.jzv.uitwisselen-uitkomst-overleg.uitkomst-overleg-query-resultaat`. |
-| `time` | Neem het registratietijdstip op als RFC 3339-datumtijd. |
+| `time` | Neem als RFC 3339-datumtijd het registratiemoment van het queryresultaat op. |
 | `subject` | Neem het `interactieId` op van de asynchrone informatievraag waarop het resultaat betrekking heeft. |
 | `datacontenttype` | Gebruik `application/ld+json`. CloudEvents vereist dit attribuut niet in alle gevallen; binnen deze samenwerkfunctie is het verplicht. |
 | `dataschema` | Gebruik `https://samen-onder-handbereik.github.io/specificaties/jsonschema/prov-jsonld.schema.json`. Dit is een aanvullende afspraak voor deze samenwerkfunctie. |
@@ -622,7 +623,7 @@ event opgenomen.
 | `soh:UitkomstOverleg.identifier` | Verplicht. Domeinidentifier van de Uitkomst Overleg. Deze waarde blijft gelijk voor alle versies van dezelfde Uitkomst Overleg. |
 | `soh:hoortBijCasusoverleg` | Verplicht. Verwijst naar de opgenomen `Casusoverleg`-node waarop deze vastlegging betrekking heeft. |
 | `soh:heeftBetrokkene` | Opnemen wanneer de graaf de Betrokkene waarop de Uitkomst Overleg betrekking heeft bevat. Verwijst naar de Betrokkene-node. |
-| `soh:UitkomstOverleg.beschikbaarVanaf` | Optioneel. RFC 3339-datumtijd vanaf wanneer de Uitkomst Overleg via de Inzage-API raadpleegbaar is. Dit tijdstip beschrijft het begin van de beschikbaarheidsperiode en is te onderscheiden van het tijdstip waarop de beschikbaarstellingsactiviteit heeft plaatsgevonden. |
+| `soh:UitkomstOverleg.beschikbaarVanaf` | Optioneel. RFC 3339-datumtijd vanaf wanneer de Uitkomst Overleg via de Inzage-API raadpleegbaar is. Dit is het oorspronkelijke beschikbaarheidsmoment zoals dat in de Knowledge graph is vastgelegd. Het tijdstip van het queryresultaat zelf is daarvan te onderscheiden; het queryresultaat reconstrueert de oorspronkelijke beschikbaarstellingsactiviteit niet. |
 | `soh:UitkomstOverleg.inzageUrl` | Optioneel. Verwijst naar de resource die via de Inzage-API kan worden geraadpleegd. |
 
 ##### Casusoverleg en Zaak
@@ -677,7 +678,7 @@ in de paragraaf *Informatievragen*. Dat voorbeeld laat zien hoe meerdere
 
 ## Relatie met generieke CloudEvents-afspraken
 
-CloudEvents 1.0 bepaalt de generieke envelope. Deze specificatie legt daarbovenop aanvullende afspraken vast, zoals UUIDv7 voor `id` en het verplicht opnemen van `datacontenttype` en `dataschema`. Deze aanvullende verplichtingen gelden binnen deze samenwerkfunctie; ze mogen niet worden gelezen als algemene eisen die CloudEvents aan ieder event stelt. Het attribuut `time` is binnen deze samenwerkfunctie verplicht en bevat het registratietijdstip als RFC 3339-datumtijd.
+CloudEvents 1.0 bepaalt de generieke envelope. Deze specificatie legt daarbovenop aanvullende afspraken vast, zoals UUIDv7 voor `id` en het verplicht opnemen van `datacontenttype` en `dataschema`. Deze aanvullende verplichtingen gelden binnen deze samenwerkfunctie; ze mogen niet worden gelezen als algemene eisen die CloudEvents aan ieder event stelt. Het attribuut `time` is binnen deze samenwerkfunctie verplicht en bevat als RFC 3339-datumtijd het tijdstip waarop de gemelde gebeurtenis heeft plaatsgevonden. De concrete betekenis van dat tijdstip hangt af van het eventtype: bij beschikbaarstelling is het het moment waarop de Uitkomst Overleg via de Inzage-API beschikbaar komt, bij inzage het moment van daadwerkelijke raadpleging en bij een queryresultaat het registratiemoment van het resultaat. Het is niet het tijdstip waarop het CloudEvent wordt verzonden of technisch wordt aangemaakt.
 
 ## Informatiemodel
 

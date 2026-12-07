@@ -202,20 +202,34 @@ Een voorbeeld van een concreet eventtype is:
 
 ### Doel
 
-Geeft het tijdstip aan waarop de gebeurtenis is geregistreerd.
+Geeft het tijdstip aan waarop de gebeurtenis waarover het CloudEvent
+rapporteert, heeft plaatsgevonden.
 
 ### Afspraken
 
 -   De producer vult het attribuut.
--   Het formaat is ISO 8601.
+-   Het formaat is RFC 3339 (een profiel van ISO 8601).
 -   De waarde wordt vastgelegd in UTC.
--   Het tijdstip betreft het moment waarop de gebeurtenis is geregistreerd en
-    niet het moment waarop het CloudEvent wordt verzonden.
--   Het tijdstip waarop de gebeurtenis zich feitelijk heeft voorgedaan, wordt
-    niet in `time` opgenomen.
--   Als het tijdstip waarop de gebeurtenis zich feitelijk heeft voorgedaan
-    relevant is, wordt dit afzonderlijk vastgelegd, bijvoorbeeld in de
-    `data` van het CloudEvent of in een daarvoor bestemd contextattribuut.
+-   De waarde representeert het tijdstip waarop de gerapporteerde gebeurtenis
+    heeft plaatsgevonden. Dit is niet noodzakelijk het tijdstip waarop het
+    CloudEvent is aangemaakt of verzonden.
+-   Wanneer de gebeurtenis betrekking heeft op een vastlegging of registratie,
+    kan het registratiemoment het eenduidig vast te stellen tijdstip van de
+    gebeurtenis zijn. In dat geval wordt dat registratiemoment in `time`
+    opgenomen.
+-   De samenwerkfunctie-specificatie bepaalt wat de gerapporteerde gebeurtenis
+    inhoudt en welk tijdstip daarvoor als gebeurtenistijdstip geldt.
+
+Bij de gebeurtenis *UitkomstOverleg beschikbaar gesteld* is de gebeurtenis
+het beschikbaar komen van de vastgelegde UitkomstOverleg voor inzage via de
+Inzage-API. Het tijdstip waarop de UitkomstOverleg wordt geregistreerd, is
+het moment waarop deze beschikbaar komt. Dat registratiemoment wordt daarom
+opgenomen in `time`. Hetzelfde moment wordt in de samenwerkfunctie-specifieke
+PROV-graaf vastgelegd als het tijdstip van de beschikbaarstellingsactiviteit
+(`soh:BeschikbaarStellenUitkomstOverleg.tijdstip`) en als het begin van de
+beschikbaarheid via de Inzage-API (`soh:UitkomstOverleg.beschikbaarVanaf`).
+Deze eigenschappen beschrijven hetzelfde tijdstip vanuit verschillende
+semantische perspectieven.
 
 ## `datacontenttype`
 

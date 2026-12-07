@@ -200,7 +200,12 @@ plaatsgevonden.
 
 Als het daadwerkelijke tijdstip van de activiteit relevant is en
 beschikbaar is, wordt dit als onderdeel van de provenance-informatie van
-de Activity vastgelegd.
+de Activity vastgelegd. Bij een gebeurtenis over het beschikbaar stellen
+van een informatieobject is ook het begin van de beschikbaarheid via de
+Inzage-API (`beschikbaarVanaf`) een afzonderlijke domeingegeven. Dit
+tijdstip, het tijdstip van de Activity en `CloudEvent.time` hebben ieder
+een eigen betekenis en mogen niet zonder expliciete afspraak als gelijk
+worden verondersteld.
 
 Het attribuut `id` van een CloudEvent identificeert het CloudEvent zelf.
 
@@ -327,7 +332,8 @@ Voorbeelden van JSON-LD-nodes:
 {
   "@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e50",
   "@type": ["prov:Entity", "soh:UitkomstOverleg"],
-  "soh:UitkomstOverleg.beschikbaarGesteldOp": "2026-01-15T10:30:00Z"
+  "soh:UitkomstOverleg.identifier": "UUO-2026-12345",
+  "soh:UitkomstOverleg.beschikbaarVanaf": "2026-01-15T10:32:00Z"
 }
 ```
 
@@ -335,6 +341,7 @@ Voorbeelden van JSON-LD-nodes:
 {
   "@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e51",
   "@type": ["prov:Activity", "soh:BeschikbaarStellenUitkomstOverleg"],
+  "soh:BeschikbaarStellenUitkomstOverleg.tijdstip": "2026-01-15T10:30:00Z",
   "soh:Activity.cloudEventId": "0199f0a0-1234-7abc-8def-012345678901"
 }
 ```

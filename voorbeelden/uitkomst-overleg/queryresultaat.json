@@ -19,14 +19,15 @@
           "prov:Entity",
           "soh:UitkomstOverleg"
         ],
-        "soh:UitkomstOverleg.beschikbaarGesteldOp": "2026-10-15T10:30:00Z",
         "soh:UitkomstOverleg.inzageUrl": "https://inzage.voorbeeld.nl/uitkomst-overleg/CO-2026-12345",
         "soh:hoortBijCasusoverleg": {
           "@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e53"
         },
         "soh:heeftBetrokkene": {
           "@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e55"
-        }
+        },
+        "soh:UitkomstOverleg.beschikbaarVanaf": "2026-10-15T10:30:00Z",
+        "soh:UitkomstOverleg.identifier": "UO-2026-12345"
       },
       {
         "@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e53",
@@ -78,14 +79,15 @@
           "prov:Entity",
           "soh:UitkomstOverleg"
         ],
-        "soh:UitkomstOverleg.beschikbaarGesteldOp": "2026-10-15T11:15:00Z",
         "soh:UitkomstOverleg.inzageUrl": "https://inzage.voorbeeld.nl/uitkomst-overleg/CO-2026-67890",
         "soh:hoortBijCasusoverleg": {
           "@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e62"
         },
         "soh:heeftBetrokkene": {
           "@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e64"
-        }
+        },
+        "soh:UitkomstOverleg.beschikbaarVanaf": "2026-10-15T11:15:00Z",
+        "soh:UitkomstOverleg.identifier": "UO-2026-67890"
       },
       {
         "@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e62",
