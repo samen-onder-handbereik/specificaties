@@ -141,6 +141,17 @@ Elk object heeft een eigen `@id`, die de node in de Knowledge graph identificeer
 `{"@id": "<identifier>"}` en moeten overeenkomen met de `@id` van het
 bedoelde object in de graph.
 
+De organisatie die een node als bronhouder aanlevert, kent aan die node
+een UUIDv7 toe als `@id`, in de vorm `urn:uuid:<uuidv7>`. Bij een
+herhaalde aanlevering van dezelfde node blijft deze `@id` ongewijzigd.
+Een nieuwe versie van een Uitkomst Overleg krijgt een nieuwe `@id`.
+Wanneer een node al door een andere organisatie is aangeleverd en in
+SOH bekend is, gebruikt de aanleverende organisatie de bestaande `@id`
+voor verwijzingen naar die node. SOH neemt de aangeleverde `@id`-waarden
+over en genereert ze niet opnieuw. De afspraken over het beschikbaar
+stellen en hergebruiken van bestaande `@id`-waarden worden nader
+uitgewerkt in de Graph Build Specification.
+
 #### Graph-objecten en relaties
 
 ##### UitkomstOverleg
@@ -149,9 +160,12 @@ bedoelde object in de graph.
 |---|---|
 | `@id` | Verplicht. URI die de Uitkomst Overleg in de Knowledge graph identificeert. |
 | `@type` | Verplicht: zowel `prov:Entity` als `soh:UitkomstOverleg`. |
+| `soh:UitkomstOverleg.identifier` | Verplicht. Domeinidentifier van de Uitkomst Overleg. Deze waarde blijft gelijk voor alle versies van dezelfde Uitkomst Overleg. |
 | `soh:hoortBijCasusoverleg` | Verplicht. Verwijst naar de opgenomen `Casusoverleg`-node waarop deze vastlegging betrekking heeft. |
 | `soh:heeftBetrokkene` | Verplicht. Verwijst naar de opgenomen Betrokkene-node. |
-| `soh:UitkomstOverleg.beschikbaarGesteldOp` | Optioneel. Het tijdstip/de datum waarop deze Uitkomst Overleg beschikbaar is gesteld, als RFC 3339-datumtijd. Als ook `soh:BeschikbaarStellenUitkomstOverleg.tijdstip` is opgenomen bij de activiteit, beschrijven beide eigenschappen hetzelfde beschikbaarstellingsmoment. |
+| `soh:UitkomstOverleg.beschikbaarVanaf` | Optioneel. Het tijdstip vanaf wanneer deze Uitkomst Overleg via de Inzage-API raadpleegbaar is, als RFC 3339-datumtijd. Dit is het begin van de beschikbaarheidsperiode en hoeft niet samen te vallen met het tijdstip waarop de beschikbaarstellingsactiviteit heeft plaatsgevonden. |
+
+De domeinidentifier van een Uitkomst Overleg en die van het bijbehorende Casusoverleg worden onafhankelijk van elkaar toegekend. De identifiers hoeven niet noodzakelijk verschillende waarden te hebben. De uniciteit van een domeinidentifier geldt binnen het betreffende objecttype. De combinatie van objecttype en domeinidentifier maakt duidelijk welk domeinobject wordt aangeduid. De technische `@id` identificeert daarnaast iedere afzonderlijke node in de Knowledge graph.
 
 
 `prov:wasGeneratedBy` wordt hier bewust niet gebruikt: die relatie zou
@@ -252,7 +266,12 @@ voor onder meer:
 - de node die de Betrokkene representeert.
 
 De `@id` van een node is een technische identificatie binnen de Knowledge Graph
-en is niet automatisch gelijk aan een identifier uit een bronsysteem.
+en is niet automatisch gelijk aan een identifier uit een bronsysteem. De
+organisatie die de node als bronhouder aanlevert, is verantwoordelijk voor
+de toekenning van de UUIDv7-URI. Dezelfde node moet bij iedere herhaalde
+aanlevering dezelfde `@id` houden. Voor nodes die al door een andere
+organisatie zijn aangeleverd, wordt de bestaande `@id` hergebruikt. SOH
+neemt deze waarden over en maakt er geen nieuwe `@id` voor aan.
 
 **3. Identificatie van objecten in het bronsysteem**
 
@@ -305,6 +324,7 @@ om de node in de Knowledge Graph technisch te identificeren.
           "prov:Entity",
           "soh:UitkomstOverleg"
         ],
+        "soh:UitkomstOverleg.identifier": "UO-2026-12345",
         "soh:heeftBetrokkene": {
           "@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e55"
         },
@@ -418,6 +438,7 @@ Elk object heeft een eigen `@id`, die de node in de Knowledge graph identificeer
 |---|---|
 | `@id` | Verplicht. URI die de geraadpleegde Uitkomst Overleg identificeert. |
 | `@type` | Verplicht: zowel `prov:Entity` als `soh:UitkomstOverleg`. |
+| `soh:UitkomstOverleg.identifier` | Verplicht. Domeinidentifier van de Uitkomst Overleg. Deze waarde blijft gelijk voor alle versies van dezelfde Uitkomst Overleg. |
 | `soh:hoortBijCasusoverleg` | Verwijst naar het Casusoverleg waarop de ingeziene vastlegging betrekking heeft. |
 
 ##### Casusoverleg
@@ -497,6 +518,7 @@ opgenomen Organisatie-node.
           "prov:Entity",
           "soh:UitkomstOverleg"
         ],
+        "soh:UitkomstOverleg.identifier": "UO-2026-12345",
         "soh:hoortBijCasusoverleg": {
           "@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e56"
         }
@@ -597,9 +619,10 @@ event opgenomen.
 |---|---|
 | `@id` | Verplicht voor elke opgenomen Uitkomst Overleg; URI die het object in de Knowledge graph identificeert. |
 | `@type` | Verplicht: zowel `prov:Entity` als `soh:UitkomstOverleg`. |
+| `soh:UitkomstOverleg.identifier` | Verplicht. Domeinidentifier van de Uitkomst Overleg. Deze waarde blijft gelijk voor alle versies van dezelfde Uitkomst Overleg. |
 | `soh:hoortBijCasusoverleg` | Verplicht. Verwijst naar de opgenomen `Casusoverleg`-node waarop deze vastlegging betrekking heeft. |
 | `soh:heeftBetrokkene` | Opnemen wanneer de graaf de Betrokkene waarop de Uitkomst Overleg betrekking heeft bevat. Verwijst naar de Betrokkene-node. |
-| `soh:UitkomstOverleg.beschikbaarGesteldOp` | Optioneel. RFC 3339-datumtijd van het beschikbaarstellingsmoment. Als ook `soh:BeschikbaarStellenUitkomstOverleg.tijdstip` van de beschikbaarstellingsactiviteit is opgenomen, beschrijven beide eigenschappen hetzelfde moment. |
+| `soh:UitkomstOverleg.beschikbaarVanaf` | Optioneel. RFC 3339-datumtijd vanaf wanneer de Uitkomst Overleg via de Inzage-API raadpleegbaar is. Dit tijdstip beschrijft het begin van de beschikbaarheidsperiode en is te onderscheiden van het tijdstip waarop de beschikbaarstellingsactiviteit heeft plaatsgevonden. |
 | `soh:UitkomstOverleg.inzageUrl` | Optioneel. Verwijst naar de resource die via de Inzage-API kan worden geraadpleegd. |
 
 ##### Casusoverleg en Zaak
@@ -650,7 +673,7 @@ in de paragraaf *Informatievragen*. Dat voorbeeld laat zien hoe meerdere
 - De concrete inhoud van de resultaatgraaf wordt bepaald door de informatievraag.
 - Een resultaat kan geen `UitkomstOverleg`-nodes bevatten wanneer geen objecten aan de informatievraag voldoen.
 - Het uitvoeren van een informatievraag geldt niet als inzage. Een daadwerkelijke raadpleging via de Inzage-API wordt als afzonderlijke activiteit vastgelegd.
-- De eigenschappen `soh:UitkomstOverleg.beschikbaarGesteldOp` en `soh:UitkomstOverleg.inzageUrl` volgen de algemene naamgevingsconventie voor domeineigenschappen zoals vastgelegd in het Knowledge graph-model.
+- De eigenschappen `soh:UitkomstOverleg.beschikbaarVanaf` en `soh:UitkomstOverleg.inzageUrl` volgen de algemene naamgevingsconventie voor domeineigenschappen zoals vastgelegd in het Knowledge graph-model.
 
 ## Relatie met generieke CloudEvents-afspraken
 
@@ -673,6 +696,15 @@ Zo is een `UitkomstOverleg` zowel een `soh:UitkomstOverleg` als een
 De PROV-typering beschrijft daarmee niet een tweede object naast het
 domeinobject, maar een aanvullende semantische karakterisering van het
 object binnen de provenance-graaf.
+
+Voor alle graph-nodes geldt dat de partij die een node voor het eerst
+als bron aanlevert, de UUIDv7-URI als `@id` toekent. Die partij gebruikt
+bij iedere herhaalde aanlevering van dezelfde node dezelfde `@id`. Een
+nieuwe versie van een informatieobject krijgt een nieuwe `@id`. Als een
+node al door een andere partij is aangeleverd, wordt de bestaande `@id`
+hergebruikt. Ook wanneer SOH een bestaande node in een queryresultaat
+opneemt, blijft de eerder toegekende `@id` behouden. SOH genereert voor
+bestaande nodes dus geen nieuwe `@id`-waarden.
 
 ### Samenhang tussen UitkomstOverleg, Casusoverleg en Zaak
 
@@ -699,6 +731,15 @@ De Uitkomst Overleg heeft een eigen identifier en versienummer. De relatie
 met het Casusoverleg maakt duidelijk op welk overleg de vastlegging betrekking
 heeft. De technische `@id` identificeert daarnaast de UitkomstOverleg-node in
 de Knowledge graph.
+
+Iedere versie van een Uitkomst Overleg wordt in de Knowledge Graph als een
+afzonderlijke `prov:Entity` opgenomen en krijgt een eigen `@id`. De
+domeinidentifier van de Uitkomst Overleg blijft voor alle versies gelijk.
+Wanneer een nieuwe versie een revisie is van een eerdere versie, wordt de
+nieuwe versie met `prov:wasRevisionOf` gerelateerd aan de eerdere versie.
+De relatie loopt dus van de nieuwe versie naar de versie die zij reviseert.
+De wijze waarop de graph-build de eerdere versie bepaalt en deze relatie
+vastlegt, wordt uitgewerkt in de Graph Build Specification.
 
 ### Concepten
 
@@ -738,7 +779,8 @@ de Knowledge graph.
 
 Eigenschappen:
 
-- `beschikbaarGesteldOp`;
+- `identifier` --- de domeinidentifier van de Uitkomst Overleg; deze blijft gelijk voor alle versies van dezelfde Uitkomst Overleg;
+- `beschikbaarVanaf`;
 - `inzageUrl`.
 
 #### Betrokkene {#concept-betrokkene}
@@ -887,7 +929,7 @@ UitkomstOverleg
 |---|---|---|---|
 | Casusoverleg | `soh:Casusoverleg` | indien relevant `prov:Entity` | identifier |
 | Zaak | `soh:Zaak` | indien relevant `prov:Entity` | identifier |
-| UitkomstOverleg | `soh:UitkomstOverleg` | `prov:Entity` | beschikbaarGesteldOp, inzageUrl |
+| UitkomstOverleg | `soh:UitkomstOverleg` | `prov:Entity` | beschikbaarVanaf, inzageUrl |
 | Betrokkene | `soh:Betrokkene` | `prov:Agent`¹ | identificatieType, identificatieWaarde, woonplaats |
 | Organisatie | `soh:Organisatie` | `prov:Agent` | identificatieType, identificatieWaarde, naam |
 | BeschikbaarStellenUitkomstOverleg | `soh:BeschikbaarStellenUitkomstOverleg` | `prov:Activity` | cloudEventId, tijdstip |
@@ -1090,7 +1132,8 @@ Voorbeeld van een queryresultaat met twee gevonden Uitkomsten Overleg, die door 
       {
         "@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e54",
         "@type": ["prov:Entity", "soh:UitkomstOverleg"],
-        "soh:UitkomstOverleg.beschikbaarGesteldOp": "2026-10-15T10:30:00Z",
+        "soh:UitkomstOverleg.identifier": "UO-2026-12345",
+        "soh:UitkomstOverleg.beschikbaarVanaf": "2026-10-15T10:30:00Z",
         "soh:UitkomstOverleg.inzageUrl": "https://inzage.voorbeeld.nl/v1/uitkomstoverleg/UO-2026-12345",
         "soh:hoortBijCasusoverleg": {"@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e56"},
         "soh:heeftBetrokkene": {"@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e55"}
@@ -1116,7 +1159,8 @@ Voorbeeld van een queryresultaat met twee gevonden Uitkomsten Overleg, die door 
       {
         "@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e60",
         "@type": ["prov:Entity", "soh:UitkomstOverleg"],
-        "soh:UitkomstOverleg.beschikbaarGesteldOp": "2026-10-14T14:15:00Z",
+        "soh:UitkomstOverleg.identifier": "UO-2026-67890",
+        "soh:UitkomstOverleg.beschikbaarVanaf": "2026-10-14T14:15:00Z",
         "soh:UitkomstOverleg.inzageUrl": "https://inzage.voorbeeld.nl/v1/uitkomstoverleg/UO-2026-67890",
         "soh:hoortBijCasusoverleg": {"@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e62"},
         "soh:heeftBetrokkene": {"@id": "urn:uuid:019a8b7c-4d21-7e32-9a51-8c6f2b3d4e61"}
